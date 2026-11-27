@@ -46,7 +46,7 @@
             height: 532px !important;
             padding: 0 !important;
         }
-        .hero .row { margin: 0 !important; }
+        .hero .row { margin: 0 !important; position: relative; height: 100%; }
         img.hero-banner-img {
             position: absolute !important;
             top: 0 !important;
@@ -54,7 +54,7 @@
             width: 100% !important;
             height: 100% !important;
             object-fit: cover !important;
-            object-position: center 60% !important;
+            object-position: center 63% !important;
             display: block !important;
             z-index: 0;
         }
@@ -75,8 +75,10 @@
             }
             img.hero-banner-img {
                 position: relative !important;
-                height: 300px !important;
-                object-position: center 55% !important;
+                width: 100% !important;
+                height: 55vw !important;
+                min-height: 280px !important;
+                object-position: center 58% !important;
             }
             .hero .content-wrap {
                 position: static !important;
