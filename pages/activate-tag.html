@@ -1,47 +1,222 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-touch">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تفعيل بطاقة سالك</title>
-    <link href="../css/bootstrap-rtl.min.css" rel="stylesheet" />
-    <link href="../css/salik-css-rtl-bundle.css" rel="stylesheet"/>
-    <link href="../css/main-rtl.css" rel="stylesheet" />
-    <link href="../css/override-rtl.css" rel="stylesheet" />
-    <link rel="icon" type="image/x-icon" href="../img/ico/favicon.ico" />
+    <title>تفعيل بطاقة سالك - سالك</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href="../css/bootstrap-rtl.min.css" rel="stylesheet">
+    <link href="../css/salik-css-rtl-bundle.css" rel="stylesheet">
+    <link href="../css/main-rtl.css" rel="stylesheet">
+    <link href="../css/override-rtl.css" rel="stylesheet">
+    <link href="../css/print-rtl.css" rel="stylesheet" media="print">
 </head>
-<body data-lang="ar" class="ar">
-<div class="wrapper">
-    <header class="header" role="banner">
-        <div class="header__t container-fluid">
-            <div class="header__services-bar container-fluid salik_header_wrap">
-                <div class="content-wrap new-top-bar">
-                    <div class="rta-nav-wrap">
-                        <div class="salik_logo">
-                            <strong class="logo-brand">
-                                <a href="../index-ar.html"><img src="../img/salik-logo.svg" alt="سالك" /></a>
-                            </strong>
+<body data-lang="ar" class="full ar no-touch">
+    <div class="wrapper">
+        <a href="#RenderBody" class="sr-only sr-only-focusable skip-to-content">تخطى إلى المحتوى الرئيسي</a>
+        <header class="header" role="banner">
+            <div class="header__t container-fluid">
+                <div class="header__services-bar container-fluid salik_header_wrap">
+                    <div class="content-wrap new-top-bar">
+                        <div class="rta-nav-wrap">
+                            <div class="salik_logo">
+                                <strong class="logo-brand">
+                                    <a href="../index-ar.html"><img src="../img/salik-logo.svg" alt="سالك"></a>
+                                </strong>
+                            </div>
+                        </div>
+                        <ul class="services">
+                            <li class="services__item">
+                                <div class="services__item-inner">
+                                    <a href="#" class="lang-switch services__btn"><span class="services__btn-inner">English</span></a>
+                                </div>
+                            </li>
+                            <li class="services__item accessibility hidden-xs hidden-sm">
+                                <div class="services__item-inner">
+                                    <button class="services__btn btn-accessibility" id="btnAccessibility">
+                                        <span class="services__btn-inner btn-accessibility__inner">
+                                            <span class="btn-accessibility__ico"></span><span class="btn-accessibility__txt">تمكين الوصول</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="header__b container-fluid">
+                <div class="content-wrap">
+                    <button type="button" class="btn-menu visible-xs visible-sm"><span></span>القائمة</button>
+                    <a class="btn btn-login btn-signin" href="login.html"><span></span>تسجيل الدخول</a>
+                    <div class="balanceInquiry">
+                        <button class="btn btn-reverse balance-btn" type="button">رصيدي الحالي</button>
+                        <div class="hero-balance-bar">
+                            <a href="#"><img src="../img/close_blue.png" class="hero-balance-bar__close" alt="إغلاق"></a>
+                            <form method="post" action="javascript:void(0);" id="balanceInfo" novalidate>
+                                <label for="balanceBoxMobileNumber">رقم الهاتف المتحرك</label>
+                                <div class="ccode">
+                                    <input id="balanceBoxMobileCountryCode" name="MobileCountryCode" type="hidden" value="971">
+                                    <div class="intl-tel-input allow-dropdown separate-dial-code iti-sdc-4">
+                                        <div class="flag-container">
+                                            <div class="selected-flag" tabindex="0" title="United Arab Emirates: +971">
+                                                <div class="iti-flag ae"></div>
+                                                <div class="selected-dial-code">+971</div>
+                                            </div>
+                                        </div>
+                                        <input class="balanceBoxPhone" id="balanceBoxMobileNumber" maxlength="9" minlength="9" name="MobileNumber" type="text" value="" autocomplete="off">
+                                    </div>
+                                </div>
+                                <label>تفاصيل اللوحة</label>
+                                <div id="license-details">
+                                    <div class="select-field">
+                                        <select id="balanceBoxPlateSource" name="PlateSource">
+                                            <option value="">اختيار</option>
+                                            <option value="1">دبي</option>
+                                            <option value="2">أبو ظبي</option>
+                                            <option value="3">الشارقة</option>
+                                            <option value="4">عجمان</option>
+                                            <option value="5">أم القيوين</option>
+                                            <option value="6">رأس الخيمة</option>
+                                            <option value="7">الفجيرة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">استعلام</button>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </header>
-    <main class="content-wrap" style="padding: 60px 20px; text-align: center; min-height: 60vh;">
-        <h1 style="margin-bottom: 20px;">تفعيل بطاقة سالك</h1>
-        <p style="font-size: 18px; color: #666;">هذه الخدمة متوفرة على الموقع الرسمي</p>
-        <a href="https://www.salik.ae/ar" class="btn" style="background:#ee0000; color:#fff; padding:12px 30px; border-radius:4px; text-decoration:none; display:inline-block; margin-top:20px;">زيارة الموقع الرسمي</a>
-        <br><br>
-        <a href="../index-ar.html" style="color:#ee0000;">العودة للصفحة الرئيسية</a>
-    </main>
-    <footer class="footer">
-        <div class="footer__copy">
-            <div class="content-wrap">
-                <p>© سالك - جميع الحقوق محفوظة</p>
+        </header>
+
+<section class="breadcrumb-section container-fluid">
+    <div class="content-wrap-medium">
+        <ol class="breadcrumb">
+            <li><a href="../index-ar.html" class="breadcrumbs-home">الرئيسية</a></li>
+            <li><a href="salik-services.html">خدمات سالك</a></li>
+            <li class="active">تفعيل بطاقة سالك</li>
+        </ol>
+    </div>
+</section>
+
+<main role="main" id="RenderBody" class="components-wrapper">
+    <div class="container-fluid">
+        <div class="content-wrap-medium">
+            <div class="content">
+                <h1>تفعيل بطاقة سالك</h1>
+                <p>قم بتفعيل بطاقة سالك الخاصة بك عن طريق إدخال البيانات المطلوبة أدناه. بعد التفعيل، ستتمكن من استخدام بوابات سالك في دبي.</p>
+                <div style="background: #f8f9fa; border-radius: 8px; padding: 30px; margin-top: 20px;">
+                    <form id="activateTagForm" action="javascript:void(0);" novalidate>
+                        <div class="form-group">
+                            <label for="tagNumber">رقم البطاقة <span style="color:#e00">*</span></label>
+                            <input type="text" class="form-control" id="tagNumber" name="TagNumber" placeholder="أدخل رقم بطاقة سالك" required maxlength="20">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="plateNumber">رقم لوحة المركبة <span style="color:#e00">*</span></label>
+                                    <input type="text" class="form-control" id="plateNumber" name="PlateNumber" placeholder="أدخل رقم اللوحة" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="plateCode">رمز اللوحة <span style="color:#e00">*</span></label>
+                                    <input type="text" class="form-control" id="plateCode" name="PlateCode" placeholder="مثال: A" required maxlength="5">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emirate">إمارة التسجيل <span style="color:#e00">*</span></label>
+                            <select class="form-control" id="emirate" name="Emirate" required>
+                                <option value="">اختيار الإمارة</option>
+                                <option value="dubai">دبي</option>
+                                <option value="abudhabi">أبو ظبي</option>
+                                <option value="sharjah">الشارقة</option>
+                                <option value="ajman">عجمان</option>
+                                <option value="uaq">أم القيوين</option>
+                                <option value="rak">رأس الخيمة</option>
+                                <option value="fujairah">الفجيرة</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="mobileNumber">رقم الهاتف المتحرك <span style="color:#e00">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-addon" style="direction:ltr">+971</span>
+                                        <input type="tel" class="form-control" id="mobileNumber" name="MobileNumber" placeholder="5XXXXXXXX" required maxlength="9" minlength="9">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email">البريد الإلكتروني <span style="color:#e00">*</span></label>
+                                    <input type="email" class="form-control" id="email" name="Email" placeholder="example@email.com" required dir="ltr">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary btn-lg">تفعيل البطاقة</button>
+                        </div>
+                    </form>
+                </div>
+                <div style="margin-top: 30px; padding: 20px; background: #fff3cd; border-radius: 8px; border-right: 4px solid #ffc107;">
+                    <strong>ملاحظة:</strong> تأكد من تركيب بطاقة سالك على الزجاج الأمامي لمركبتك قبل التفعيل.
+                    <a href="installation-instructions.html">تعليمات التركيب</a>
+                </div>
             </div>
         </div>
-    </footer>
-</div>
-<script src="../js/plugin.js"></script>
+    </div>
+    <div class="happiness-meter rs_preserve rs_skip">
+        <a class="meter-overlay" href="javascript:void(0);"><img src="../img/happiness_meter.png" alt="مؤشر السعادة"></a>
+    </div>
+</main>
+
+<footer class="footer" role="contentinfo">
+    <div class="footer-top container-fluid">
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-sm-6"></div>
+                <div class="col-sm-6">
+                    <div class="score-block">
+                        <span class="score-block-label">حمل تطبيق سالك الذكي</span>
+                        <a href="https://apps.apple.com/ae/app/smart-salik/id912158362" class="score-block-item"><img src="../img/app-store.png" alt="متجر التطبيقات"></a>
+                        <a href="https://play.google.com/store/apps/details?id=com.salik.smartsalik" class="score-block-item"><img src="../img/google-play.png" alt="متجر غوغل"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom container-fluid">
+        <div class="content-wrap">
+            <div class="footer-menu row">
+                <div class="col-sm-3"><ul><li><a href="contact-us.html">اتصل بنا</a></li><li><a href="terms-of-use.html">شروط الإستخدام</a></li></ul></div>
+                <div class="col-sm-3"><ul><li><a href="careers.html">وظائف</a></li><li><a href="faqs.html">أسئلة متكررة</a></li></ul></div>
+                <div class="col-sm-3"><ul><li><a href="pod-exemptions.html">أصحاب الهمم</a></li><li><a href="news.html">الأخبار</a></li></ul></div>
+                <div class="col-sm-3"><ul><li><a href="sitemap.html">خريطة الموقع</a></li><li><a href="privacy-policy.html">سياسة الخصوصية</a></li></ul></div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <ul class="social-networks">
+                        <li><a class="facebook" href="https://www.facebook.com/salikuae" rel="noopener noreferrer" target="_blank">facebook</a></li>
+                        <li><a class="twitter" href="https://twitter.com/salik_ae" rel="noopener noreferrer" target="_blank">twitter</a></li>
+                        <li><a class="instagramm" href="https://www.instagram.com/salik.ae/" rel="noopener noreferrer" target="_blank">instagramm</a></li>
+                        <li><a class="youtube" href="https://www.youtube.com/channel/UCzUB3Jxb0yyC7-vj2FuM0xw" rel="noopener noreferrer" target="_blank">youtube</a></li>
+                        <li><a class="linkedin" href="https://www.linkedin.com/company/salik-ae/" rel="noopener noreferrer" target="_blank">linkedin</a></li>
+                    </ul>
+                    <p>جميع الحقوق محفوظة لسالك (ش.م.ع) © 2026</p>
+                </div>
+                <div class="col-sm-6">
+                    <ul class="logo-list">
+                        <li><a href="http://government.ae/" rel="noopener noreferrer" target="_blank"><img src="../img/gov_portal.png" alt="البوابة الرسمية لحكومة الإمارات"></a></li>
+                        <li><a href="https://www.digitaldubai.ae/ar/" rel="noopener noreferrer" target="_blank"><img src="../img/logo-mohammed.png" alt="دبي الرقمية"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
 </body>
 </html>
