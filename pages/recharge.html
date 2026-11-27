@@ -21,9 +21,23 @@
     <link href="../css/print-rtl.css" rel="stylesheet" media="print">
 
     <style>
-        .recharge-option { display: inline-block; width: 120px; height: 80px; margin: 8px; border: 2px solid #ddd; border-radius: 8px; text-align: center; line-height: 80px; font-size: 22px; font-weight: bold; cursor: pointer; transition: all 0.2s; background: #fff; }
-        .recharge-option:hover { border-color: #e00; color: #e00; }
-        .recharge-option.selected { border-color: #e00; background: #e00; color: #fff; }
+        .recharge-amounts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 20px 0; }
+        .recharge-option { flex: 0 0 calc(25% - 12px); min-width: 100px; max-width: 150px; padding: 16px 8px; border: 2px solid #e0e0e0; border-radius: 10px; text-align: center; font-size: 20px; font-weight: 700; cursor: pointer; transition: all 0.25s ease; background: #fff; color: #333; position: relative; }
+        .recharge-option .currency { display: block; font-size: 12px; font-weight: 400; color: #999; margin-top: 4px; }
+        .recharge-option:hover { border-color: #ee0000; color: #ee0000; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(238,0,0,0.15); }
+        .recharge-option.selected { border-color: #ee0000; background: #ee0000; color: #fff; box-shadow: 0 4px 16px rgba(238,0,0,0.3); }
+        .recharge-option.selected .currency { color: rgba(255,255,255,0.8); }
+        .custom-amount-wrap { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 16px; }
+        .custom-amount-wrap label { font-size: 14px; color: #666; white-space: nowrap; margin: 0; }
+        .custom-amount-wrap .input-group { max-width: 220px; }
+        .custom-amount-wrap .input-group-addon { background: #ee0000; color: #fff; border-color: #ee0000; font-weight: 600; }
+        .custom-amount-wrap input { text-align: center; font-size: 18px; font-weight: 600; }
+        .amount-display { text-align: center; margin-top: 16px; padding: 12px; background: #fef2f2; border-radius: 8px; border: 1px solid #fecaca; }
+        .amount-display strong { font-size: 28px; color: #ee0000; }
+        .amount-display span { display: block; font-size: 13px; color: #888; margin-top: 2px; }
+        @media (max-width: 480px) {
+            .recharge-option { flex: 0 0 calc(50% - 12px); }
+        }
     </style>
 </head>
 <body data-lang="ar" data-puburl="https://www.salik.ae" class="ar no-touch">
@@ -406,12 +420,26 @@
             <h1>تعبئة رصيد سالك</h1>
             <p>قم بتعبئة رصيد حساب سالك الخاص بك بسهولة. اختر مبلغ التعبئة وأدخل بيانات حسابك.</p>
 
-            <div style="text-align: center; margin: 25px 0;">
-                <label style="font-weight: bold; display: block; margin-bottom: 15px; font-size: 16px;">اختر مبلغ التعبئة (د.إ)</label>
-                <div class="recharge-option" onclick="selectAmount(this, 50)">50</div>
-                <div class="recharge-option selected" onclick="selectAmount(this, 100)">100</div>
-                <div class="recharge-option" onclick="selectAmount(this, 200)">200</div>
-                <div class="recharge-option" onclick="selectAmount(this, 400)">400</div>
+            <div style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 25px 0;">
+                <label style="font-weight: 700; display: block; margin-bottom: 6px; font-size: 16px; color: #333;">مبلغ التعبئة <span style="color:#e00">*</span></label>
+                <p style="font-size: 13px; color: #888; margin-bottom: 16px;">اختر مبلغ جاهز أو أدخل المبلغ الذي تريده</p>
+                <div class="recharge-amounts">
+                    <div class="recharge-option" onclick="selectAmount(this, 50)">50<span class="currency">د.إ</span></div>
+                    <div class="recharge-option selected" onclick="selectAmount(this, 100)">100<span class="currency">د.إ</span></div>
+                    <div class="recharge-option" onclick="selectAmount(this, 200)">200<span class="currency">د.إ</span></div>
+                    <div class="recharge-option" onclick="selectAmount(this, 400)">400<span class="currency">د.إ</span></div>
+                </div>
+                <div class="custom-amount-wrap">
+                    <label for="customAmount">مبلغ آخر:</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" id="customAmount" placeholder="0" min="50" max="5000" oninput="setCustomAmount(this)">
+                        <span class="input-group-addon">د.إ</span>
+                    </div>
+                </div>
+                <div class="amount-display">
+                    <span>المبلغ المحدد</span>
+                    <strong id="displayAmount">100 د.إ</strong>
+                </div>
             </div>
 
             <div style="background: #f8f9fa; border-radius: 8px; padding: 30px; margin-top: 20px;">
@@ -422,10 +450,19 @@
                         <input type="text" class="form-control" id="accountNumber" name="AccountNumber" placeholder="أدخل رقم الحساب أو رقم البطاقة" required>
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="form-group">
-                                <label for="plateNumber">رقم لوحة المركبة <span style="color:#e00">*</span></label>
-                                <input type="text" class="form-control" id="plateNumber" name="PlateNumber" placeholder="أدخل رقم اللوحة" required>
+                                <label for="emirate">الإمارة <span style="color:#e00">*</span></label>
+                                <select class="form-control" id="emirate" name="Emirate" required>
+                                    <option value="">اختيار الإمارة</option>
+                                    <option value="1">دبي</option>
+                                    <option value="2">أبو ظبي</option>
+                                    <option value="3">الشارقة</option>
+                                    <option value="4">عجمان</option>
+                                    <option value="5">أم القيوين</option>
+                                    <option value="6">رأس الخيمة</option>
+                                    <option value="7">الفجيرة</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-3">
@@ -434,19 +471,10 @@
                                 <input type="text" class="form-control" id="plateCode" name="PlateCode" placeholder="مثال: A" required maxlength="5">
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-5">
                             <div class="form-group">
-                                <label for="emirate">الإمارة <span style="color:#e00">*</span></label>
-                                <select class="form-control" id="emirate" name="Emirate" required>
-                                    <option value="">اختيار</option>
-                                    <option value="dubai">دبي</option>
-                                    <option value="abudhabi">أبو ظبي</option>
-                                    <option value="sharjah">الشارقة</option>
-                                    <option value="ajman">عجمان</option>
-                                    <option value="uaq">أم القيوين</option>
-                                    <option value="rak">رأس الخيمة</option>
-                                    <option value="fujairah">الفجيرة</option>
-                                </select>
+                                <label for="plateNumber">رقم لوحة المركبة <span style="color:#e00">*</span></label>
+                                <input type="text" class="form-control" id="plateNumber" name="PlateNumber" placeholder="أدخل رقم اللوحة" required>
                             </div>
                         </div>
                     </div>
@@ -575,6 +603,22 @@
         document.querySelectorAll('.recharge-option').forEach(function(o) { o.classList.remove('selected'); });
         el.classList.add('selected');
         document.getElementById('rechargeAmount').value = amount;
+        document.getElementById('customAmount').value = '';
+        document.getElementById('displayAmount').textContent = amount + ' د.إ';
+    }
+    function setCustomAmount(input) {
+        var val = parseInt(input.value);
+        if (val && val >= 50) {
+            document.querySelectorAll('.recharge-option').forEach(function(o) { o.classList.remove('selected'); });
+            document.getElementById('rechargeAmount').value = val;
+            document.getElementById('displayAmount').textContent = val + ' د.إ';
+        } else if (!input.value) {
+            document.getElementById('rechargeAmount').value = 100;
+            document.getElementById('displayAmount').textContent = '100 د.إ';
+            document.querySelectorAll('.recharge-option').forEach(function(o) {
+                if (o.textContent.trim().startsWith('100')) o.classList.add('selected');
+            });
+        }
     }
     </script>
 </body></html>
