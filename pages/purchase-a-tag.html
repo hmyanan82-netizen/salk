@@ -371,13 +371,13 @@
                         <div class="radio"><label><input type="radio" name="DeliveryType" value="pickup"> استلام من منافذ البيع</label></div>
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-8">
                             <div class="form-group">
                                 <label for="fullName">الاسم الكامل <span style="color:#e00">*</span></label>
                                 <input type="text" class="form-control" id="fullName" name="FullName" placeholder="أدخل الاسم الكامل" required>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label for="mobileNumber">رقم الهاتف المتحرك <span style="color:#e00">*</span></label>
                                 <div class="input-group">
@@ -387,26 +387,32 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="email">البريد الإلكتروني <span style="color:#e00">*</span></label>
-                        <input type="email" class="form-control" id="email" name="Email" placeholder="example@email.com" required dir="ltr">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني <span style="color:#e00">*</span></label>
+                                <input type="email" class="form-control" id="email" name="Email" placeholder="example@email.com" required dir="ltr">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="deliveryEmirate">الإمارة <span style="color:#e00">*</span></label>
+                                <select class="form-control" id="deliveryEmirate" name="DeliveryEmirate" required>
+                                    <option value="">اختيار الإمارة</option>
+                                    <option value="1">دبي</option>
+                                    <option value="2">أبو ظبي</option>
+                                    <option value="3">الشارقة</option>
+                                    <option value="4">عجمان</option>
+                                    <option value="5">أم القيوين</option>
+                                    <option value="6">رأس الخيمة</option>
+                                    <option value="7">الفجيرة</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="address">العنوان <span style="color:#e00">*</span></label>
                         <textarea class="form-control" id="address" name="Address" rows="3" placeholder="أدخل عنوان التوصيل الكامل" required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="deliveryEmirate">الإمارة <span style="color:#e00">*</span></label>
-                        <select class="form-control" id="deliveryEmirate" name="DeliveryEmirate" required>
-                            <option value="">اختيار الإمارة</option>
-                            <option value="dubai">دبي</option>
-                            <option value="abudhabi">أبو ظبي</option>
-                            <option value="sharjah">الشارقة</option>
-                            <option value="ajman">عجمان</option>
-                            <option value="uaq">أم القيوين</option>
-                            <option value="rak">رأس الخيمة</option>
-                            <option value="fujairah">الفجيرة</option>
-                        </select>
                     </div>
                     <div class="form-group">
                         <label>طريقة الدفع <span style="color:#e00">*</span></label>
