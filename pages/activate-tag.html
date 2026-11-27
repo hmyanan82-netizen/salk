@@ -21,7 +21,14 @@
     <link href="../css/main-rtl.css" rel="stylesheet">
     <link href="../css/override-rtl.css" rel="stylesheet">
     <link href="../css/print-rtl.css" rel="stylesheet" media="print">
-<style>.fancybox-margin{margin-right:15px;}</style>
+<style>
+.fancybox-margin{margin-right:15px;}
+.service-form .form-control, .service-form select { height: 40px; font-size: 14px; padding: 6px 12px; }
+.service-form .form-group { margin-bottom: 15px; }
+.service-form label { font-size: 13px; margin-bottom: 4px; }
+.service-form .input-group-addon { height: 40px; padding: 6px 12px; font-size: 14px; }
+.service-form .btn-primary { height: 44px; font-size: 15px; }
+</style>
 </head>
 <body data-lang="ar" class="full ar no-touch">
     <div class="wrapper">
@@ -334,7 +341,7 @@
             <p>قم بتفعيل بطاقة سالك الخاصة بك عن طريق إدخال البيانات المطلوبة أدناه. بعد التفعيل، ستتمكن من استخدام بوابات سالك في دبي.</p>
 
             <div style="background: #f8f9fa; border-radius: 8px; padding: 30px; margin-top: 20px;">
-                <form id="activateTagForm" action="javascript:void(0);" novalidate>
+                <form id="activateTagForm" class="service-form" action="javascript:void(0);" novalidate>
                     <div class="form-group">
                         <label for="tagNumber">رقم البطاقة <span style="color:#e00">*</span></label>
                         <input type="text" class="form-control" id="tagNumber" name="TagNumber" placeholder="أدخل رقم بطاقة سالك" required maxlength="20">

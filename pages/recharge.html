@@ -38,6 +38,11 @@
         @media (max-width: 480px) {
             .recharge-option { flex: 0 0 calc(50% - 12px); }
         }
+        .service-form .form-control, .service-form select { height: 40px; font-size: 14px; padding: 6px 12px; }
+        .service-form .form-group { margin-bottom: 15px; }
+        .service-form label { font-size: 13px; margin-bottom: 4px; }
+        .service-form .input-group-addon { height: 40px; padding: 6px 12px; font-size: 14px; }
+        .service-form .btn-primary { height: 44px; font-size: 15px; }
     </style>
 </head>
 <body data-lang="ar" data-puburl="https://www.salik.ae" class="ar no-touch">
@@ -443,7 +448,7 @@
             </div>
 
             <div style="background: #f8f9fa; border-radius: 8px; padding: 30px; margin-top: 20px;">
-                <form id="rechargeForm" action="javascript:void(0);" novalidate>
+                <form id="rechargeForm" class="service-form" action="javascript:void(0);" novalidate>
                     <input type="hidden" id="rechargeAmount" name="RechargeAmount" value="100">
                     <div class="form-group">
                         <label for="accountNumber">رقم الحساب أو رقم البطاقة <span style="color:#e00">*</span></label>
