@@ -1,11 +1,36 @@
 /* Arabic styling here */
 
-.social-networks a:after{
+.hero {
+    height: auto;
+    overflow: visible;
+}
+.hero-image {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    display: block;
+}
+.hero .content-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
     right: auto;
     left: 50%;
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 100%;
 }
 
-.hero .content-wrap{
+.social-networks a:after{
     right: auto;
     left: 50%;
 }
