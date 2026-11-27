@@ -21,22 +21,23 @@
     <link href="../css/print-rtl.css" rel="stylesheet" media="print">
 
     <style>
-        .recharge-amounts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 20px 0; }
-        .recharge-option { flex: 0 0 calc(25% - 12px); min-width: 100px; max-width: 150px; padding: 16px 8px; border: 2px solid #e0e0e0; border-radius: 10px; text-align: center; font-size: 20px; font-weight: 700; cursor: pointer; transition: all 0.25s ease; background: #fff; color: #333; position: relative; }
-        .recharge-option .currency { display: block; font-size: 12px; font-weight: 400; color: #999; margin-top: 4px; }
-        .recharge-option:hover { border-color: #ee0000; color: #ee0000; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(238,0,0,0.15); }
-        .recharge-option.selected { border-color: #ee0000; background: #ee0000; color: #fff; box-shadow: 0 4px 16px rgba(238,0,0,0.3); }
-        .recharge-option.selected .currency { color: rgba(255,255,255,0.8); }
-        .custom-amount-wrap { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 16px; }
-        .custom-amount-wrap label { font-size: 14px; color: #666; white-space: nowrap; margin: 0; }
-        .custom-amount-wrap .input-group { max-width: 220px; }
-        .custom-amount-wrap .input-group-addon { background: #ee0000; color: #fff; border-color: #ee0000; font-weight: 600; }
-        .custom-amount-wrap input { text-align: center; font-size: 18px; font-weight: 600; }
-        .amount-display { text-align: center; margin-top: 16px; padding: 12px; background: #fef2f2; border-radius: 8px; border: 1px solid #fecaca; }
-        .amount-display strong { font-size: 28px; color: #ee0000; }
-        .amount-display span { display: block; font-size: 13px; color: #888; margin-top: 2px; }
+        .recharge-section { background: #f8f9fa; border-radius: 4px; padding: 25px 20px; margin: 20px 0; }
+        .recharge-section .section-title { font-size: 15px; font-weight: 600; color: #53565a; margin-bottom: 15px; }
+        .recharge-amounts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .recharge-option { flex: 1 1 0; min-width: 80px; padding: 14px 8px; border: 1px solid #53565a; border-radius: 3px; text-align: center; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: #fff; color: #53565a; }
+        .recharge-option .currency { font-size: 12px; font-weight: 400; color: #999; margin-right: 4px; }
+        .recharge-option:hover { border-color: #00b2a9; background: #f0fffe; }
+        .recharge-option.selected { border-color: #00b2a9; background: #00b2a9; color: #fff; }
+        .recharge-option.selected .currency { color: rgba(255,255,255,0.85); }
+        .custom-amount-row { display: flex; align-items: center; gap: 10px; padding-top: 15px; border-top: 1px solid #e0e0e0; }
+        .custom-amount-row label { font-size: 14px; color: #53565a; white-space: nowrap; margin: 0; font-weight: 600; }
+        .custom-amount-row .input-group { max-width: 200px; }
+        .custom-amount-row .input-group-addon { background: #f8f9fa; color: #53565a; border-color: #53565a; font-weight: 600; font-size: 13px; padding: 6px 10px; }
+        .custom-amount-row input[type=number] { text-align: center; font-size: 16px; font-weight: 600; border-color: #53565a; height: 40px; }
+        .custom-amount-row input[type=number]:focus { border-color: #00b2a9; box-shadow: 0 0 0 2px rgba(0,178,169,0.15); }
         @media (max-width: 480px) {
-            .recharge-option { flex: 0 0 calc(50% - 12px); }
+            .recharge-option { flex: 0 0 calc(50% - 10px); }
+            .custom-amount-row { flex-wrap: wrap; }
         }
         .service-form .form-control, .service-form select { height: 40px; font-size: 14px; padding: 6px 12px; }
         .service-form .form-group { margin-bottom: 15px; }
@@ -425,25 +426,20 @@
             <h1>تعبئة رصيد سالك</h1>
             <p>قم بتعبئة رصيد حساب سالك الخاص بك بسهولة. اختر مبلغ التعبئة وأدخل بيانات حسابك.</p>
 
-            <div style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 25px 0;">
-                <label style="font-weight: 700; display: block; margin-bottom: 6px; font-size: 16px; color: #333;">مبلغ التعبئة <span style="color:#e00">*</span></label>
-                <p style="font-size: 13px; color: #888; margin-bottom: 16px;">اختر مبلغ جاهز أو أدخل المبلغ الذي تريده</p>
+            <div class="recharge-section">
+                <div class="section-title">مبلغ التعبئة <span style="color:#e00">*</span></div>
                 <div class="recharge-amounts">
-                    <div class="recharge-option" onclick="selectAmount(this, 50)">50<span class="currency">د.إ</span></div>
-                    <div class="recharge-option selected" onclick="selectAmount(this, 100)">100<span class="currency">د.إ</span></div>
-                    <div class="recharge-option" onclick="selectAmount(this, 200)">200<span class="currency">د.إ</span></div>
-                    <div class="recharge-option" onclick="selectAmount(this, 400)">400<span class="currency">د.إ</span></div>
+                    <div class="recharge-option" onclick="selectAmount(this, 50)"><span class="currency">د.إ</span> 50</div>
+                    <div class="recharge-option selected" onclick="selectAmount(this, 100)"><span class="currency">د.إ</span> 100</div>
+                    <div class="recharge-option" onclick="selectAmount(this, 200)"><span class="currency">د.إ</span> 200</div>
+                    <div class="recharge-option" onclick="selectAmount(this, 400)"><span class="currency">د.إ</span> 400</div>
                 </div>
-                <div class="custom-amount-wrap">
-                    <label for="customAmount">مبلغ آخر:</label>
+                <div class="custom-amount-row">
+                    <label for="customAmount">مبلغ آخر</label>
                     <div class="input-group">
                         <input type="number" class="form-control" id="customAmount" placeholder="0" min="50" max="5000" oninput="setCustomAmount(this)">
                         <span class="input-group-addon">د.إ</span>
                     </div>
-                </div>
-                <div class="amount-display">
-                    <span>المبلغ المحدد</span>
-                    <strong id="displayAmount">100 د.إ</strong>
                 </div>
             </div>
 
@@ -609,19 +605,16 @@
         el.classList.add('selected');
         document.getElementById('rechargeAmount').value = amount;
         document.getElementById('customAmount').value = '';
-        document.getElementById('displayAmount').textContent = amount + ' د.إ';
     }
     function setCustomAmount(input) {
         var val = parseInt(input.value);
         if (val && val >= 50) {
             document.querySelectorAll('.recharge-option').forEach(function(o) { o.classList.remove('selected'); });
             document.getElementById('rechargeAmount').value = val;
-            document.getElementById('displayAmount').textContent = val + ' د.إ';
         } else if (!input.value) {
             document.getElementById('rechargeAmount').value = 100;
-            document.getElementById('displayAmount').textContent = '100 د.إ';
             document.querySelectorAll('.recharge-option').forEach(function(o) {
-                if (o.textContent.trim().startsWith('100')) o.classList.add('selected');
+                if (o.textContent.trim().indexOf('100') !== -1) o.classList.add('selected');
             });
         }
     }
