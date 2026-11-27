@@ -21,29 +21,13 @@
     <link href="../css/print-rtl.css" rel="stylesheet" media="print">
 
     <style>
-        .recharge-section { background: #f8f9fa; border-radius: 4px; padding: 25px 20px; margin: 20px 0; }
-        .recharge-section .section-title { font-size: 15px; font-weight: 600; color: #53565a; margin-bottom: 15px; }
-        .recharge-amounts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-        .recharge-option { flex: 1 1 0; min-width: 80px; padding: 14px 8px; border: 1px solid #53565a; border-radius: 3px; text-align: center; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: #fff; color: #53565a; }
-        .recharge-option .currency { font-size: 12px; font-weight: 400; color: #999; margin-right: 4px; }
-        .recharge-option:hover { border-color: #00b2a9; background: #f0fffe; }
-        .recharge-option.selected { border-color: #00b2a9; background: #00b2a9; color: #fff; }
-        .recharge-option.selected .currency { color: rgba(255,255,255,0.85); }
-        .custom-amount-row { display: flex; align-items: center; gap: 10px; padding-top: 15px; border-top: 1px solid #e0e0e0; }
-        .custom-amount-row label { font-size: 14px; color: #53565a; white-space: nowrap; margin: 0; font-weight: 600; }
-        .custom-amount-row .input-group { max-width: 200px; }
-        .custom-amount-row .input-group-addon { background: #f8f9fa; color: #53565a; border-color: #53565a; font-weight: 600; font-size: 13px; padding: 6px 10px; }
-        .custom-amount-row input[type=number] { text-align: center; font-size: 16px; font-weight: 600; border-color: #53565a; height: 40px; }
-        .custom-amount-row input[type=number]:focus { border-color: #00b2a9; box-shadow: 0 0 0 2px rgba(0,178,169,0.15); }
-        @media (max-width: 480px) {
-            .recharge-option { flex: 0 0 calc(50% - 10px); }
-            .custom-amount-row { flex-wrap: wrap; }
-        }
         .service-form .form-control, .service-form select { height: 40px; font-size: 14px; padding: 6px 12px; }
         .service-form .form-group { margin-bottom: 15px; }
         .service-form label { font-size: 13px; margin-bottom: 4px; }
         .service-form .input-group-addon { height: 40px; padding: 6px 12px; font-size: 14px; }
         .service-form .btn-primary { height: 44px; font-size: 15px; }
+        .custom-amount-group { display: none; margin-top: 10px; }
+        .custom-amount-group.visible { display: block; }
     </style>
 </head>
 <body data-lang="ar" data-puburl="https://www.salik.ae" class="ar no-touch">
@@ -426,20 +410,21 @@
             <h1>تعبئة رصيد سالك</h1>
             <p>قم بتعبئة رصيد حساب سالك الخاص بك بسهولة. اختر مبلغ التعبئة وأدخل بيانات حسابك.</p>
 
-            <div class="recharge-section">
-                <div class="section-title">مبلغ التعبئة <span style="color:#e00">*</span></div>
-                <div class="recharge-amounts">
-                    <div class="recharge-option" onclick="selectAmount(this, 50)"><span class="currency">د.إ</span> 50</div>
-                    <div class="recharge-option selected" onclick="selectAmount(this, 100)"><span class="currency">د.إ</span> 100</div>
-                    <div class="recharge-option" onclick="selectAmount(this, 200)"><span class="currency">د.إ</span> 200</div>
-                    <div class="recharge-option" onclick="selectAmount(this, 400)"><span class="currency">د.إ</span> 400</div>
+            <div style="background: #f8f9fa; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                <div class="form-group service-form">
+                    <label for="amountSelect">مبلغ التعبئة (د.إ) <span style="color:#e00">*</span></label>
+                    <select class="form-control" id="amountSelect" onchange="onAmountChange(this)">
+                        <option value="100" selected>100</option>
+                        <option value="200">200</option>
+                        <option value="300">300</option>
+                        <option value="400">400</option>
+                        <option value="500">500</option>
+                        <option value="other">مبلغ آخر</option>
+                    </select>
                 </div>
-                <div class="custom-amount-row">
-                    <label for="customAmount">مبلغ آخر</label>
-                    <div class="input-group">
-                        <input type="number" class="form-control" id="customAmount" placeholder="0" min="50" max="5000" oninput="setCustomAmount(this)">
-                        <span class="input-group-addon">د.إ</span>
-                    </div>
+                <div class="form-group service-form custom-amount-group" id="customAmountGroup">
+                    <label for="customAmount">أدخل المبلغ (د.إ) <span style="color:#e00">*</span></label>
+                    <input type="number" class="form-control" id="customAmount" placeholder="أدخل المبلغ" min="50" max="5000" oninput="setCustomAmount(this)">
                 </div>
             </div>
 
@@ -600,22 +585,21 @@
 </div>
 
     <script>
-    function selectAmount(el, amount) {
-        document.querySelectorAll('.recharge-option').forEach(function(o) { o.classList.remove('selected'); });
-        el.classList.add('selected');
-        document.getElementById('rechargeAmount').value = amount;
-        document.getElementById('customAmount').value = '';
+    function onAmountChange(sel) {
+        var group = document.getElementById('customAmountGroup');
+        if (sel.value === 'other') {
+            group.classList.add('visible');
+            document.getElementById('customAmount').focus();
+        } else {
+            group.classList.remove('visible');
+            document.getElementById('customAmount').value = '';
+            document.getElementById('rechargeAmount').value = sel.value;
+        }
     }
     function setCustomAmount(input) {
         var val = parseInt(input.value);
         if (val && val >= 50) {
-            document.querySelectorAll('.recharge-option').forEach(function(o) { o.classList.remove('selected'); });
             document.getElementById('rechargeAmount').value = val;
-        } else if (!input.value) {
-            document.getElementById('rechargeAmount').value = 100;
-            document.querySelectorAll('.recharge-option').forEach(function(o) {
-                if (o.textContent.trim().indexOf('100') !== -1) o.classList.add('selected');
-            });
         }
     }
     </script>
