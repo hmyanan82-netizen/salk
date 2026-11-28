@@ -7,141 +7,129 @@
     <meta name="format-detection" content="telephone=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link href="../css/bootstrap-rtl.min.css" rel="stylesheet">
-    <link href="../css/salik-css-rtl-bundle.css" rel="stylesheet">
-    <link href="../css/main-rtl.css" rel="stylesheet">
-    <link href="../css/override-rtl.css" rel="stylesheet">
-    <link href="../css/print-rtl.css" rel="stylesheet" media="print">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f6f8; color: #53565a; }
+        .login-page { min-height: 100vh; display: flex; flex-direction: column; }
+        .login-header { background: #fff; padding: 15px 30px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-between; }
+        .login-header img { height: 42px; }
+        .login-header a { color: #53565a; text-decoration: none; font-size: 14px; }
+        .login-hero { background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 50%, #1a2a3a 100%); padding: 50px 20px 60px; text-align: center; position: relative; overflow: hidden; }
+        .login-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(0,178,169,0.15) 0%, transparent 50%); }
+        .login-hero h1 { color: #fff; font-size: 28px; font-weight: 700; margin: 0 0 8px; position: relative; }
+        .login-hero p { color: rgba(255,255,255,0.7); font-size: 15px; margin: 0; position: relative; }
+        .login-body { flex: 1; display: flex; justify-content: center; padding: 0 20px 40px; }
+        .login-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 40px 35px; width: 100%; max-width: 440px; margin-top: -30px; position: relative; z-index: 1; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; color: #53565a; margin-bottom: 6px; }
+        .form-input { width: 100%; height: 48px; border: 1.5px solid #d1d5db; border-radius: 8px; padding: 0 14px; font-size: 15px; color: #333; outline: none; transition: border-color 0.2s; direction: ltr; text-align: right; }
+        .form-input:focus { border-color: #00b2a9; box-shadow: 0 0 0 3px rgba(0,178,169,0.12); }
+        .form-input::placeholder { color: #aaa; }
+        .password-wrap { position: relative; }
+        .password-wrap .form-input { padding-left: 48px; }
+        .toggle-pass { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #999; cursor: pointer; font-size: 13px; padding: 4px; }
+        .toggle-pass:hover { color: #00b2a9; }
+        .form-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 14px; }
+        .form-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #666; margin: 0; font-weight: 400; }
+        .form-row label input { accent-color: #00b2a9; width: 16px; height: 16px; }
+        .form-row a { color: #00b2a9; text-decoration: none; font-weight: 500; }
+        .form-row a:hover { text-decoration: underline; }
+        .btn-login { width: 100%; height: 50px; background: #00b2a9; color: #fff; border: none; border-radius: 8px; font-size: 17px; font-weight: 700; cursor: pointer; transition: background 0.2s; letter-spacing: 0.5px; }
+        .btn-login:hover { background: #009e96; }
+        .btn-login:active { background: #008a83; transform: scale(0.99); }
+        .divider { display: flex; align-items: center; margin: 28px 0; gap: 12px; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+        .divider span { color: #999; font-size: 13px; white-space: nowrap; }
+        .btn-create { width: 100%; height: 50px; background: #fff; color: #00b2a9; border: 2px solid #00b2a9; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+        .btn-create:hover { background: #00b2a9; color: #fff; }
+        .login-features { display: flex; justify-content: center; gap: 40px; margin-top: 30px; padding: 0 20px; }
+        .feature-item { text-align: center; max-width: 140px; }
+        .feature-icon { width: 48px; height: 48px; background: rgba(0,178,169,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+        .feature-icon svg { width: 24px; height: 24px; fill: #00b2a9; }
+        .feature-item span { font-size: 12px; color: #888; line-height: 1.4; }
+        .login-footer { background: #2c3e50; color: rgba(255,255,255,0.6); text-align: center; padding: 20px; font-size: 13px; }
+        .login-footer a { color: #00b2a9; text-decoration: none; }
+        @media (max-width: 480px) {
+            .login-card { padding: 30px 22px; margin-top: -25px; }
+            .login-hero { padding: 35px 20px 50px; }
+            .login-hero h1 { font-size: 24px; }
+            .login-features { gap: 20px; }
+            .feature-item span { font-size: 11px; }
+        }
+    </style>
 </head>
-<body data-lang="ar" class="full ar no-touch">
-    <div class="wrapper">
-        <a href="#RenderBody" class="sr-only sr-only-focusable skip-to-content">تخطى إلى المحتوى الرئيسي</a>
-        <header class="header" role="banner">
-            <div class="header__t container-fluid">
-                <div class="header__services-bar container-fluid salik_header_wrap">
-                    <div class="content-wrap new-top-bar">
-                        <div class="rta-nav-wrap">
-                            <div class="salik_logo">
-                                <strong class="logo-brand">
-                                    <a href="../index-ar.html"><img src="../img/salik-logo.svg" alt="سالك"></a>
-                                </strong>
-                            </div>
-                        </div>
-                        <ul class="services">
-                            <li class="services__item">
-                                <div class="services__item-inner">
-                                    <a href="#" class="lang-switch services__btn"><span class="services__btn-inner">English</span></a>
-                                </div>
-                            </li>
-                            <li class="services__item accessibility hidden-xs hidden-sm">
-                                <div class="services__item-inner">
-                                    <button class="services__btn btn-accessibility" id="btnAccessibility">
-                                        <span class="services__btn-inner btn-accessibility__inner">
-                                            <span class="btn-accessibility__ico"></span><span class="btn-accessibility__txt">تمكين الوصول</span>
-                                        </span>
-                                    </button>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="header__b container-fluid">
-                <div class="content-wrap">
-                    <button type="button" class="btn-menu visible-xs visible-sm"><span></span>القائمة</button>
-                </div>
-            </div>
-        </header>
+<body>
+    <div class="login-page">
+        <div class="login-header">
+            <a href="../index-ar.html"><img src="../img/salik-logo.svg" alt="سالك"></a>
+            <a href="../index-ar.html">← العودة للرئيسية</a>
+        </div>
 
-<section class="breadcrumb-section container-fluid">
-    <div class="content-wrap-medium">
-        <ol class="breadcrumb">
-            <li><a href="../index-ar.html" class="breadcrumbs-home">الرئيسية</a></li>
-            <li class="active">تسجيل الدخول</li>
-        </ol>
-    </div>
-</section>
+        <div class="login-hero">
+            <h1>مرحباً بك في سالك</h1>
+            <p>سجّل الدخول لإدارة حسابك وخدماتك</p>
+        </div>
 
-<main role="main" id="RenderBody" class="components-wrapper">
-    <div class="container-fluid">
-        <div class="content-wrap-medium">
-            <div style="max-width: 450px; margin: 30px auto 50px; background: #fff; border-radius: 12px; box-shadow: 0 2px 20px rgba(0,0,0,0.1); padding: 40px;">
-                <div style="text-align: center; margin-bottom: 30px;">
-                    <img src="../img/salik-logo.svg" alt="سالك" style="height: 50px; margin-bottom: 15px;">
-                    <h1 style="font-size: 24px; margin: 0;">تسجيل الدخول</h1>
-                    <p style="color: #666; margin-top: 8px;">أدخل بياناتك للوصول إلى حسابك</p>
-                </div>
-
+        <div class="login-body">
+            <div class="login-card">
                 <form id="loginForm" action="javascript:void(0);" novalidate>
                     <div class="form-group">
                         <label for="username">رقم الهاتف المتحرك أو البريد الإلكتروني</label>
-                        <input type="text" class="form-control" id="username" name="Username" placeholder="أدخل رقم الهاتف أو البريد الإلكتروني" required dir="ltr" style="text-align: right;">
+                        <input type="text" class="form-input" id="username" name="Username" placeholder="example@email.com" required>
                     </div>
                     <div class="form-group">
                         <label for="password">كلمة المرور</label>
-                        <input type="password" class="form-control" id="password" name="Password" placeholder="أدخل كلمة المرور" required>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <div class="checkbox" style="margin: 0;">
-                            <label><input type="checkbox" name="RememberMe"> تذكرني</label>
+                        <div class="password-wrap">
+                            <input type="password" class="form-input" id="password" name="Password" placeholder="••••••••" required>
+                            <button type="button" class="toggle-pass" onclick="togglePassword()">إظهار</button>
                         </div>
-                        <a href="javascript:void(0);" style="color: #e00; font-size: 14px;">نسيت كلمة المرور؟</a>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block" style="background: #e00; border-color: #e00;">تسجيل الدخول</button>
+                    <div class="form-row">
+                        <label><input type="checkbox" name="RememberMe"> تذكرني</label>
+                        <a href="javascript:void(0);">نسيت كلمة المرور؟</a>
+                    </div>
+                    <button type="submit" class="btn-login">تسجيل الدخول</button>
                 </form>
 
-                <div style="text-align: center; margin-top: 25px; padding-top: 25px; border-top: 1px solid #eee;">
-                    <p style="color: #666;">ليس لديك حساب؟</p>
-                    <a href="create-account.html" class="btn btn-default btn-lg btn-block" style="border: 2px solid #e00; color: #e00;">إنشاء حساب جديد</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</main>
+                <div class="divider"><span>أو</span></div>
 
-<footer class="footer" role="contentinfo">
-    <div class="footer-top container-fluid">
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-sm-6"></div>
-                <div class="col-sm-6">
-                    <div class="score-block">
-                        <span class="score-block-label">حمل تطبيق سالك الذكي</span>
-                        <a href="https://apps.apple.com/ae/app/smart-salik/id912158362" class="score-block-item"><img src="../img/app-store.png" alt="متجر التطبيقات"></a>
-                        <a href="https://play.google.com/store/apps/details?id=com.salik.smartsalik" class="score-block-item"><img src="../img/google-play.png" alt="متجر غوغل"></a>
+                <a href="javascript:void(0);" class="btn-create">إنشاء حساب جديد</a>
+
+                <div class="login-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                        </div>
+                        <span>آمن ومحمي</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                        </div>
+                        <span>إدارة الرصيد</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                        </div>
+                        <span>تطبيق ذكي</span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="footer-bottom container-fluid">
-        <div class="content-wrap">
-            <div class="footer-menu row">
-                <div class="col-sm-3"><ul><li><a href="contact-us.html">اتصل بنا</a></li><li><a href="terms-of-use.html">شروط الإستخدام</a></li></ul></div>
-                <div class="col-sm-3"><ul><li><a href="careers.html">وظائف</a></li><li><a href="faqs.html">أسئلة متكررة</a></li></ul></div>
-                <div class="col-sm-3"><ul><li><a href="pod-exemptions.html">أصحاب الهمم</a></li><li><a href="news.html">الأخبار</a></li></ul></div>
-                <div class="col-sm-3"><ul><li><a href="sitemap.html">خريطة الموقع</a></li><li><a href="privacy-policy.html">سياسة الخصوصية</a></li></ul></div>
-            </div>
-            <div class="row">
-                <div class="col-sm-6">
-                    <ul class="social-networks">
-                        <li><a class="facebook" href="https://www.facebook.com/salikuae" rel="noopener noreferrer" target="_blank">facebook</a></li>
-                        <li><a class="twitter" href="https://twitter.com/salik_ae" rel="noopener noreferrer" target="_blank">twitter</a></li>
-                        <li><a class="instagramm" href="https://www.instagram.com/salik.ae/" rel="noopener noreferrer" target="_blank">instagramm</a></li>
-                        <li><a class="youtube" href="https://www.youtube.com/channel/UCzUB3Jxb0yyC7-vj2FuM0xw" rel="noopener noreferrer" target="_blank">youtube</a></li>
-                        <li><a class="linkedin" href="https://www.linkedin.com/company/salik-ae/" rel="noopener noreferrer" target="_blank">linkedin</a></li>
-                    </ul>
-                    <p>جميع الحقوق محفوظة لسالك (ش.م.ع) © 2026</p>
-                </div>
-                <div class="col-sm-6">
-                    <ul class="logo-list">
-                        <li><a href="http://government.ae/" rel="noopener noreferrer" target="_blank"><img src="../img/gov_portal.png" alt="البوابة الرسمية لحكومة الإمارات"></a></li>
-                        <li><a href="https://www.digitaldubai.ae/ar/" rel="noopener noreferrer" target="_blank"><img src="../img/digital-dubai.png" alt="دبي الرقمية"></a></li>
-                    </ul>
-                </div>
-            </div>
+
+        <div class="login-footer">
+            جميع الحقوق محفوظة لسالك (ش.م.ع) © 2026 | <a href="../index-ar.html">الرئيسية</a>
         </div>
     </div>
-</footer>
-    </div>
+
+    <script>
+    function togglePassword() {
+        var p = document.getElementById('password');
+        var b = document.querySelector('.toggle-pass');
+        if (p.type === 'password') { p.type = 'text'; b.textContent = 'إخفاء'; }
+        else { p.type = 'password'; b.textContent = 'إظهار'; }
+    }
+    </script>
 </body>
 </html>
