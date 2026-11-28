@@ -1,47 +1,215 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-touch">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إنشاء حساب</title>
-    <link href="../css/bootstrap-rtl.min.css" rel="stylesheet" />
-    <link href="../css/salik-css-rtl-bundle.css" rel="stylesheet"/>
-    <link href="../css/main-rtl.css" rel="stylesheet" />
-    <link href="../css/override-rtl.css" rel="stylesheet" />
+    <title>إنشاء حساب - سالك</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href="../css/bootstrap-rtl.min.css" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="../img/ico/favicon.ico" />
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f6f8; color: #53565a; }
+        .signup-page { min-height: 100vh; display: flex; flex-direction: column; }
+        .signup-header { background: #fff; padding: 15px 30px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-between; }
+        .signup-header img { height: 42px; }
+        .signup-header a { color: #53565a; text-decoration: none; font-size: 14px; }
+        .signup-hero { background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 50%, #1a2a3a 100%); padding: 40px 20px 55px; text-align: center; position: relative; overflow: hidden; }
+        .signup-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 70% 50%, rgba(0,178,169,0.15) 0%, transparent 50%); }
+        .signup-hero h1 { color: #fff; font-size: 26px; font-weight: 700; margin: 0 0 8px; position: relative; }
+        .signup-hero p { color: rgba(255,255,255,0.7); font-size: 15px; margin: 0; position: relative; }
+        .signup-body { flex: 1; display: flex; justify-content: center; padding: 0 20px 40px; }
+        .signup-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 35px 35px 40px; width: 100%; max-width: 540px; margin-top: -30px; position: relative; z-index: 1; }
+        .section-title { font-size: 15px; font-weight: 700; color: #00b2a9; margin-bottom: 18px; padding-bottom: 8px; border-bottom: 2px solid #e8f8f7; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #53565a; margin-bottom: 5px; }
+        .form-group label .req { color: #e00; margin-right: 2px; }
+        .form-input { width: 100%; height: 46px; border: 1.5px solid #d1d5db; border-radius: 8px; padding: 0 14px; font-size: 14px; color: #333; outline: none; transition: border-color 0.2s; }
+        .form-input:focus { border-color: #00b2a9; box-shadow: 0 0 0 3px rgba(0,178,169,0.12); }
+        .form-input::placeholder { color: #aaa; }
+        .form-row { display: flex; gap: 12px; }
+        .form-row .form-group { flex: 1; }
+        .form-row .form-group.sm { flex: 0 0 28%; }
+        .form-row .form-group.md { flex: 0 0 40%; }
+        .password-wrap { position: relative; }
+        .password-wrap .form-input { padding-left: 50px; }
+        .toggle-pass { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #999; cursor: pointer; font-size: 12px; padding: 4px; }
+        .toggle-pass:hover { color: #00b2a9; }
+        .pass-strength { height: 4px; border-radius: 2px; margin-top: 6px; background: #e5e7eb; overflow: hidden; }
+        .pass-strength-bar { height: 100%; width: 0; border-radius: 2px; transition: all 0.3s; }
+        .pass-hint { font-size: 11px; color: #999; margin-top: 4px; }
+        .btn-submit { width: 100%; height: 50px; background: #00b2a9; color: #fff; border: none; border-radius: 8px; font-size: 17px; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
+        .btn-submit:hover { background: #009e96; }
+        .btn-submit:active { background: #008a83; transform: scale(0.99); }
+        .login-link { text-align: center; margin-top: 22px; font-size: 14px; color: #666; }
+        .login-link a { color: #00b2a9; text-decoration: none; font-weight: 600; }
+        .login-link a:hover { text-decoration: underline; }
+        .signup-footer { background: #2c3e50; color: rgba(255,255,255,0.6); text-align: center; padding: 20px; font-size: 13px; }
+        .signup-footer a { color: #00b2a9; text-decoration: none; }
+        .step-indicator { display: flex; justify-content: center; gap: 8px; margin-bottom: 25px; }
+        .step { width: 10px; height: 10px; border-radius: 50%; background: #e0e0e0; transition: all 0.3s; }
+        .step.active { background: #00b2a9; width: 28px; border-radius: 5px; }
+        @media (max-width: 480px) {
+            .signup-card { padding: 25px 18px 30px; margin-top: -25px; }
+            .signup-hero { padding: 30px 20px 45px; }
+            .signup-hero h1 { font-size: 22px; }
+            .form-row { flex-direction: column; gap: 0; }
+            .form-row .form-group.sm, .form-row .form-group.md { flex: 1; }
+        }
+    </style>
 </head>
-<body data-lang="ar" class="ar">
-<div class="wrapper">
-    <header class="header" role="banner">
-        <div class="header__t container-fluid">
-            <div class="header__services-bar container-fluid salik_header_wrap">
-                <div class="content-wrap new-top-bar">
-                    <div class="rta-nav-wrap">
-                        <div class="salik_logo">
-                            <strong class="logo-brand">
-                                <a href="../index-ar.html"><img src="../img/salik-logo.svg" alt="سالك" /></a>
-                            </strong>
+<body>
+    <div class="signup-page">
+        <div class="signup-header">
+            <a href="../index-ar.html"><img src="../img/salik-logo.svg" alt="سالك"></a>
+            <a href="login.html">تسجيل الدخول &larr;</a>
+        </div>
+
+        <div class="signup-hero">
+            <h1>إنشاء حساب جديد</h1>
+            <p>أنشئ حسابك في سالك لإدارة بطاقاتك ورصيدك بسهولة</p>
+        </div>
+
+        <div class="signup-body">
+            <div class="signup-card">
+                <div class="step-indicator">
+                    <div class="step active"></div>
+                    <div class="step"></div>
+                    <div class="step"></div>
+                </div>
+
+                <form id="signupForm" action="javascript:void(0);" novalidate>
+                    <div class="section-title">المعلومات الشخصية</div>
+
+                    <div class="form-group">
+                        <label for="fullName"><span class="req">*</span> الاسم الكامل</label>
+                        <input type="text" class="form-input" id="fullName" name="FullName" placeholder="أدخل الاسم الكامل" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone"><span class="req">*</span> رقم الهاتف المتحرك</label>
+                            <input type="tel" class="form-input" id="phone" name="Phone" placeholder="05X XXX XXXX" required dir="ltr" style="text-align:right;">
+                        </div>
+                        <div class="form-group">
+                            <label for="idNumber"><span class="req">*</span> رقم الهوية</label>
+                            <input type="text" class="form-input" id="idNumber" name="IdNumber" placeholder="784-XXXX-XXXXXXX-X" required dir="ltr" style="text-align:right;">
                         </div>
                     </div>
+
+                    <div class="form-group">
+                        <label for="email"><span class="req">*</span> البريد الإلكتروني</label>
+                        <input type="email" class="form-input" id="email" name="Email" placeholder="example@email.com" required dir="ltr" style="text-align:right;">
+                    </div>
+
+                    <div class="section-title" style="margin-top:28px;">معلومات المركبة</div>
+
+                    <div class="form-row">
+                        <div class="form-group md">
+                            <label for="emirate"><span class="req">*</span> الإمارة</label>
+                            <select class="form-input" id="emirate" name="Emirate" required>
+                                <option value="">اختيار الإمارة</option>
+                                <option value="1">دبي</option>
+                                <option value="2">أبو ظبي</option>
+                                <option value="3">الشارقة</option>
+                                <option value="4">عجمان</option>
+                                <option value="5">أم القيوين</option>
+                                <option value="6">رأس الخيمة</option>
+                                <option value="7">الفجيرة</option>
+                            </select>
+                        </div>
+                        <div class="form-group sm">
+                            <label for="plateCode"><span class="req">*</span> رمز اللوحة</label>
+                            <select class="form-input" id="plateCode" name="PlateCode" required>
+                                <option value="">الرمز</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                                <option value="H">H</option>
+                                <option value="I">I</option>
+                                <option value="J">J</option>
+                                <option value="K">K</option>
+                                <option value="L">L</option>
+                                <option value="M">M</option>
+                                <option value="N">N</option>
+                                <option value="O">O</option>
+                                <option value="P">P</option>
+                                <option value="Q">Q</option>
+                                <option value="R">R</option>
+                                <option value="S">S</option>
+                                <option value="T">T</option>
+                                <option value="U">U</option>
+                                <option value="V">V</option>
+                                <option value="W">W</option>
+                                <option value="X">X</option>
+                                <option value="Y">Y</option>
+                                <option value="Z">Z</option>
+                            </select>
+                        </div>
+                        <div class="form-group sm">
+                            <label for="plateNumber"><span class="req">*</span> رقم اللوحة</label>
+                            <input type="text" class="form-input" id="plateNumber" name="PlateNumber" placeholder="12345" required dir="ltr" style="text-align:right;">
+                        </div>
+                    </div>
+
+                    <div class="section-title" style="margin-top:28px;">كلمة المرور</div>
+
+                    <div class="form-group">
+                        <label for="newPassword"><span class="req">*</span> إنشاء كلمة المرور</label>
+                        <div class="password-wrap">
+                            <input type="password" class="form-input" id="newPassword" name="Password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required oninput="checkStrength(this.value)">
+                            <button type="button" class="toggle-pass" onclick="togglePass('newPassword', this)">إظهار</button>
+                        </div>
+                        <div class="pass-strength"><div class="pass-strength-bar" id="strengthBar"></div></div>
+                        <div class="pass-hint">8 أحرف على الأقل، حرف كبير، رقم، ورمز خاص</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword"><span class="req">*</span> تأكيد كلمة المرور</label>
+                        <div class="password-wrap">
+                            <input type="password" class="form-input" id="confirmPassword" name="ConfirmPassword" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
+                            <button type="button" class="toggle-pass" onclick="togglePass('confirmPassword', this)">إخفاء</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">إنشاء الحساب</button>
+                </form>
+
+                <div class="login-link">
+                    لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a>
                 </div>
             </div>
         </div>
-    </header>
-    <main class="content-wrap" style="padding: 60px 20px; text-align: center; min-height: 60vh;">
-        <h1 style="margin-bottom: 20px;">إنشاء حساب</h1>
-        <p style="font-size: 18px; color: #666;">هذه الخدمة متوفرة على الموقع الرسمي</p>
-        <a href="https://www.salik.ae/ar" class="btn" style="background:#ee0000; color:#fff; padding:12px 30px; border-radius:4px; text-decoration:none; display:inline-block; margin-top:20px;">زيارة الموقع الرسمي</a>
-        <br><br>
-        <a href="../index-ar.html" style="color:#ee0000;">العودة للصفحة الرئيسية</a>
-    </main>
-    <footer class="footer">
-        <div class="footer__copy">
-            <div class="content-wrap">
-                <p>© سالك - جميع الحقوق محفوظة</p>
-            </div>
+
+        <div class="signup-footer">
+            جميع الحقوق محفوظة لسالك (ش.م.ع) &copy; 2026 | <a href="../index-ar.html">الرئيسية</a>
         </div>
-    </footer>
-</div>
-<script src="../js/plugin.js"></script>
+    </div>
+
+    <script>
+    function togglePass(id, btn) {
+        var p = document.getElementById(id);
+        if (p.type === 'password') { p.type = 'text'; btn.textContent = 'إخفاء'; }
+        else { p.type = 'password'; btn.textContent = 'إظهار'; }
+    }
+    function checkStrength(val) {
+        var bar = document.getElementById('strengthBar');
+        var score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+        var colors = ['#e00', '#f59e0b', '#00b2a9', '#059669'];
+        var widths = ['25%', '50%', '75%', '100%'];
+        if (val.length === 0) { bar.style.width = '0'; return; }
+        bar.style.width = widths[score - 1] || '15%';
+        bar.style.background = colors[score - 1] || '#e00';
+    }
+    </script>
 </body>
 </html>
