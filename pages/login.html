@@ -148,30 +148,6 @@
             margin: 20px 0 0;
         }
 
-        .remember-row {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-            padding: 0 4px;
-        }
-
-        .remember-row label {
-            font-size: 14px;
-            color: #3a4a5a;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .remember-row input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #00b2a9;
-            cursor: pointer;
-            border: 2px solid #bbb;
-            border-radius: 4px;
-        }
 
         .btn-login {
             width: 100%;
@@ -300,11 +276,6 @@
                     <a href="javascript:void(0);" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور؟</a>
                 </div>
             </form>
-        </div>
-
-        <div class="remember-row">
-            <label for="rememberMe">البقاء مسجلًا</label>
-            <input type="checkbox" id="rememberMe" name="RememberMe">
         </div>
 
         <button type="submit" class="btn-login" onclick="document.getElementById('loginForm').requestSubmit ? document.getElementById('loginForm').requestSubmit() : void(0)">تسجيل الدخول</button>
