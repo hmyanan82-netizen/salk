@@ -31,6 +31,37 @@
         body { direction: ltr; text-align: left; }
         .header, .footer, .hero, .info-section, .last-news, .logo-block { direction: ltr; text-align: left; }
 
+        /* LTR Header fixes */
+        .new-top-bar { display: flex !important; align-items: center; justify-content: space-between; }
+        .salik_logo { float: none !important; }
+        .rta-nav-wrap { float: none !important; display: block !important; height: auto !important; }
+        .services { float: none !important; margin: 0 !important; height: auto !important; display: flex; align-items: center; }
+        .services__item { float: none !important; height: auto !important; }
+        .services__btn { height: auto !important; padding: 8px 16px !important; }
+        .services__btn-inner { font-size: 14px !important; }
+        .lang-switch { color: #53565a; text-decoration: none; }
+        .lang-switch:hover { color: #00b2a9; }
+
+        /* Nav bar LTR */
+        .nav { background: rgba(255,255,255,1); border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .nav .content-wrap { display: flex; align-items: center; }
+        .nav-wrap { width: 100%; }
+        .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; }
+        .nav-list li { float: none !important; }
+        .nav-list li a { display: block; padding: 15px 18px; color: #53565a; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+        .nav-list li a:hover { color: #00b2a9; }
+        .menu_button { float: none !important; }
+        .header .btn-login, .header .balance-btn { float: none !important; }
+        .header__b .lang-switch { float: none !important; }
+        .header__b { right: auto; }
+
+        @media (max-width: 767px) {
+            .nav-list { flex-direction: column; }
+            .nav-list li a { padding: 12px 20px; border-bottom: 1px solid #eee; }
+            .new-top-bar { padding: 10px 15px !important; }
+            .services { justify-content: center; }
+        }
+
         .hero.container-fluid {
             position: relative !important;
             overflow: hidden !important;
