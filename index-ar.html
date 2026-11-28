@@ -71,15 +71,17 @@
         @media (max-width: 767px) {
             .hero.container-fluid {
                 height: auto !important;
-                overflow: hidden !important;
+                overflow: visible !important;
+                background: linear-gradient(to bottom, #c8d8e4 0%, #8ea8b8 40%, #555 80%, #3a3a3a 100%) !important;
             }
             img.hero-banner-img {
                 position: relative !important;
                 width: 100% !important;
-                height: 350px !important;
+                height: auto !important;
                 min-height: 0 !important;
-                object-fit: cover !important;
-                object-position: center 50% !important;
+                object-fit: contain !important;
+                object-position: center center !important;
+                margin: 40px 0 !important;
             }
             .hero .content-wrap {
                 position: static !important;
