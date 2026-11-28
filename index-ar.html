@@ -71,8 +71,7 @@
         @media (max-width: 767px) {
             .hero.container-fluid {
                 height: auto !important;
-                overflow: visible !important;
-                background: linear-gradient(to bottom, #c8d8e4 0%, #8ea8b8 40%, #555 80%, #3a3a3a 100%) !important;
+                overflow: hidden !important;
             }
             img.hero-banner-img {
                 position: relative !important;
@@ -81,7 +80,6 @@
                 min-height: 0 !important;
                 object-fit: contain !important;
                 object-position: center center !important;
-                margin: 40px 0 !important;
             }
             .hero .content-wrap {
                 position: static !important;
@@ -618,7 +616,10 @@ window["_csrf_"] = "0842b9ebaf845001359748f0727db691be84104bef6d9bbb47653d1ba166
                  <!-- hero start -->
     <section class="hero container-fluid" style="position:relative; height:auto; overflow:visible;">
         <div class="row">
-                <img class="hero-banner-img" src="img/banner-background.jpg" alt="Salik Gate">
+                <picture>
+                    <source media="(max-width: 767px)" srcset="img/banner-mobile.jpg">
+                    <img class="hero-banner-img" src="img/banner-background.jpg" alt="Salik Gate">
+                </picture>
             <div class="content-wrap ">
                 <div class="hero-left-bar">
 <a href="pages/activate-tag.html" class="hero-title" >                        <span> فعّل بطاقة سالك الان</span>
