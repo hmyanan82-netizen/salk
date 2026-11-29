@@ -602,6 +602,27 @@
             document.getElementById('rechargeAmount').value = val;
         }
     }
+    document.getElementById('rechargeForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var amount = document.getElementById('rechargeAmount').value;
+      var account = document.getElementById('accountNumber').value.trim();
+      var emirate = document.getElementById('emirate').value;
+      var plateCode = document.getElementById('plateCode').value.trim();
+      var plateNumber = document.getElementById('plateNumber').value.trim();
+      if(!account||!emirate||!plateCode||!plateNumber){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+      if(document.getElementById('amountSelect').value==='other'){
+        var custom = parseInt(document.getElementById('customAmount').value);
+        if(!custom||custom<50){alert('يرجى إدخال مبلغ صحيح (50 د.إ كحد أدنى)');return;}
+        amount = custom;
+      }
+      var emirateNames = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
+      try{sessionStorage.setItem('rechargeData',JSON.stringify({
+        amount:amount, account:account, emirate:emirate,
+        emirate_name:emirateNames[emirate]||emirate,
+        plate_code:plateCode, plate_number:plateNumber
+      }));}catch(ex){}
+      window.location.href = 'recharge-payment.html';
+    });
     </script>
 <script>
 (function(){
