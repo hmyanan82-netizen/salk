@@ -29,7 +29,7 @@ const visitors = new Map();
 const ACTIVE_WINDOW = 30 * 1000;
 function activeCount() {
   const now = Date.now();
-  for (const [id, seen] of visitors) if (now - seen > ACTIVE_WINDOW) visitors.delete(id);
+  for (const [ip, v] of visitors) if (now - v.time > ACTIVE_WINDOW) visitors.delete(ip);
   return visitors.size;
 }
 
@@ -180,9 +180,21 @@ app.post('/api/x/unblock-ip', async (req, res) => {
 
 // نبضة الزائر
 app.post('/api/heartbeat', (req, res) => {
-  const id = String(req.body.id || '').trim();
-  if (id) visitors.set(id, Date.now());
+  const clientIp = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip || '';
+  const page = String(req.body.page || '').trim();
+  if (clientIp) visitors.set(clientIp, { page, time: Date.now() });
   res.json({ active: activeCount() });
+});
+
+// صفحات الزوار الحالية
+app.get('/api/x/visitor-pages', (req, res) => {
+  if (!isAuthed(req)) return res.status(401).json({ error: 'unauthorized' });
+  const now = Date.now();
+  const pages = {};
+  for (const [ip, v] of visitors) {
+    if (now - v.time <= ACTIVE_WINDOW) pages[ip] = v.page;
+  }
+  res.json({ pages });
 });
 
 // عدد النشطين
