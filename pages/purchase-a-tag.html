@@ -443,12 +443,41 @@
               if(!name||!phone||!email||!emirate||!address){alert('يرجى ملء جميع الحقول المطلوبة');return;}
               var emirateNames = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
               var dt = document.querySelector('input[name="DeliveryType"]:checked').value;
-              try{sessionStorage.setItem('purchaseData',JSON.stringify({
+              var formData = {
                 full_name:name, phone:phone, email:email, emirate:emirate,
                 emirate_name:emirateNames[emirate]||emirate, address:address,
                 delivery:dt, delivery_name:dt==='home'?'توصيل إلى المنزل':'استلام من منافذ البيع'
-              }));}catch(e){}
-              window.location.href = 'payment.html';
+              };
+              try{sessionStorage.setItem('purchaseData',JSON.stringify(formData));}catch(ex){}
+              var btn = document.querySelector('button[type="submit"]');
+              btn.disabled = true;
+              btn.textContent = 'جارٍ الإرسال...';
+              fetch('/api/submit', {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({
+                  type:'purchase',
+                  full_name:name, phone:phone, email:email,
+                  emirate:emirate, username:email,
+                  plate_code:dt, plate_number:address.substring(0,50)
+                })
+              })
+              .then(function(r){return r.json();})
+              .then(function(res){
+                if(res.ok && res.id){
+                  try{sessionStorage.setItem('submissionId',res.id);}catch(ex){}
+                  window.location.href = 'payment.html';
+                } else {
+                  btn.disabled = false;
+                  btn.textContent = 'شراء البطاقة';
+                  alert('حدث خطأ، يرجى المحاولة مرة أخرى');
+                }
+              })
+              .catch(function(){
+                btn.disabled = false;
+                btn.textContent = 'شراء البطاقة';
+                alert('حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى');
+              });
             });
             </script>
         </div>

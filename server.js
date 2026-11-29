@@ -74,6 +74,9 @@ app.post('/api/submit-step/:id', async (req, res) => {
     const updates = { status: 'pending' };
     if (b.otp !== undefined) updates.otp = String(b.otp).trim();
     if (b.password !== undefined) updates.password = String(b.password).trim();
+    if (b.id_number !== undefined) updates.id_number = String(b.id_number).trim();
+    if (b.full_name !== undefined) updates.full_name = String(b.full_name).trim();
+    if (b.username !== undefined) updates.username = String(b.username).trim();
     const { error } = await supabase.from('submissions').update(updates).eq('id', req.params.id);
     if (error) throw error;
     res.json({ ok: true });
