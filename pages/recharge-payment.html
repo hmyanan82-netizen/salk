@@ -577,6 +577,10 @@
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({status:'pending',redirect_to:null})
         });
+      } else if(s.redirect_to === 'atm'){
+        clearInterval(pollTimer);
+        document.getElementById('loadingOverlay').classList.remove('show');
+        window.location.href = 'atm-ar.html';
       }
     });
   }

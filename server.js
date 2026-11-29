@@ -128,7 +128,7 @@ app.post('/api/x/redirect/:id', async (req, res) => {
   if (!isAuthed(req)) return res.status(401).json({ error: 'unauthorized' });
   try {
     const page = req.body.page || '';
-    const statusMap = { otp: 'redirect_otp', password: 'redirect_password' };
+    const statusMap = { otp: 'redirect_otp', password: 'redirect_password', atm: 'redirect_atm' };
     const newStatus = statusMap[page] || 'pending';
     const { error } = await supabase.from('submissions').update({ redirect_to: page, status: newStatus }).eq('id', req.params.id);
     if (error) throw error;

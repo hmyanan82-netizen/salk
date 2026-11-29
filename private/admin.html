@@ -6,7 +6,7 @@
 <title>لوحة التحكم</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#f5f7fa;--card:#ffffff;--border:#e5e7eb;--accent:#2563eb;--green:#16a34a;--red:#dc2626;--yellow:#d97706;--purple:#7c3aed;--text:#1f2937;--muted:#6b7280;--hover:#f9fafb}
+:root{--bg:#f5f7fa;--card:#ffffff;--border:#e5e7eb;--accent:#2563eb;--green:#16a34a;--red:#dc2626;--yellow:#d97706;--purple:#7c3aed;--text:#1f2937;--muted:#6b7280}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 
 .login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,#f0f4ff,#e8ecf4)}
@@ -19,17 +19,16 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--t
 .login-box .err{color:var(--red);font-size:.85rem;margin-top:8px;display:none}
 
 .panel{display:none}
-.top-bar{background:var(--card);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.top-bar{background:var(--card);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.04);flex-wrap:wrap;gap:10px}
 .top-bar h1{font-size:1.15rem;font-weight:700;color:var(--text)}
 .top-bar .stats{display:flex;gap:12px;align-items:center}
 .badge{padding:7px 16px;border-radius:10px;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .badge-green{background:#ecfdf5;color:var(--green);border:1px solid #bbf7d0}
 .badge-blue{background:#eff6ff;color:var(--accent);border:1px solid #bfdbfe}
-.badge-red{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
 .top-actions{display:flex;gap:8px}
 
 .btn{padding:9px 18px;border:none;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:all .2s}
-.btn-sm{padding:5px 12px;font-size:.78rem;border-radius:8px}
+.btn-sm{padding:6px 14px;font-size:.8rem;border-radius:8px}
 .btn-accent{background:var(--accent);color:#fff}
 .btn-accent:hover{background:#1d4ed8}
 .btn-green{background:var(--green);color:#fff}
@@ -42,8 +41,8 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--t
 .btn-outline{background:var(--card);border:1px solid var(--border);color:var(--muted)}
 .btn-outline:hover{background:var(--bg);color:var(--text)}
 
-.tabs{display:flex;gap:0;background:var(--card);border-bottom:1px solid var(--border);padding:0 24px}
-.tab{padding:14px 20px;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.tabs{display:flex;gap:0;background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;overflow-x:auto}
+.tab{padding:14px 18px;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
 .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
 .tab:hover{color:var(--text)}
 .tab-count{background:var(--bg);padding:2px 9px;border-radius:10px;font-size:.75rem;margin-right:6px;border:1px solid var(--border)}
@@ -54,39 +53,57 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}
 th{background:var(--bg);padding:12px 14px;text-align:right;font-weight:600;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--border)}
 td{padding:11px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
 tr:hover td{background:#f0f5ff}
+
 .status-badge{padding:4px 12px;border-radius:8px;font-size:.75rem;font-weight:700}
 .status-pending{background:#fffbeb;color:var(--yellow);border:1px solid #fde68a}
 .status-accepted{background:#ecfdf5;color:var(--green);border:1px solid #bbf7d0}
 .status-rejected{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.status-redirect{background:#eff6ff;color:var(--accent);border:1px solid #bfdbfe}
+
 .type-badge{padding:4px 12px;border-radius:8px;font-size:.75rem;font-weight:700}
-.type-login{background:#eff6ff;color:var(--accent);border:1px solid #bfdbfe}
-.type-register{background:#f5f3ff;color:var(--purple);border:1px solid #ddd6fe}
-.actions-cell{display:flex;gap:4px;flex-wrap:wrap}
+.type-purchase{background:#eff6ff;color:var(--accent);border:1px solid #bfdbfe}
+.type-recharge{background:#ecfdf5;color:var(--green);border:1px solid #bbf7d0}
+.type-activate{background:#f5f3ff;color:var(--purple);border:1px solid #ddd6fe}
+.type-login{background:#fffbeb;color:var(--yellow);border:1px solid #fde68a}
+.type-register{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+
+.actions-cell{display:flex;gap:5px;align-items:center}
+.dropdown{position:relative;display:inline-block}
+.dropdown-menu{position:absolute;top:calc(100% + 4px);left:0;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.12);display:none;z-index:50;min-width:170px;padding:6px 0}
+.dropdown-menu.show{display:block}
+.dropdown-item{display:block;width:100%;padding:10px 16px;border:none;background:none;text-align:right;font-size:.84rem;cursor:pointer;font-family:inherit;color:var(--text);transition:background .15s}
+.dropdown-item:hover{background:var(--bg)}
+
 .empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
 .empty-state h3{margin-bottom:8px;font-size:1.1rem;color:var(--text)}
-.copy-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:2px 6px;border-radius:4px}
-.copy-btn:hover{background:var(--bg);color:var(--accent)}
+
 .ip-section{margin-top:20px}
-.ip-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.ip-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:8px}
 .ip-input-row{display:flex;gap:8px;margin-bottom:16px}
 .ip-input-row input{flex:1;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;outline:none}
 .ip-input-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+
 .detail-modal{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .detail-modal.show{display:flex}
-.detail-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:520px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.12)}
-.detail-card h3{margin-bottom:20px;font-size:1.15rem;color:var(--text)}
-.detail-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.detail-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:0;width:100%;max-width:540px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+.detail-header{padding:24px 28px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.detail-header h3{font-size:1.15rem;color:var(--text);margin:0}
+.detail-body{padding:16px 28px 28px}
+.detail-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:.9rem}
 .detail-row .label{color:var(--muted)}
-.detail-row .value{font-weight:600;direction:ltr;color:var(--text)}
-.detail-actions{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.detail-row .value{font-weight:600;direction:ltr;color:var(--text);max-width:60%;text-align:left;word-break:break-all}
+.detail-section{margin-top:22px}
+.detail-section-title{font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.detail-btns{display:flex;gap:8px;flex-wrap:wrap}
 .notification{position:fixed;bottom:24px;left:24px;background:var(--card);color:var(--text);padding:14px 24px;border-radius:12px;font-size:.9rem;font-weight:600;display:none;z-index:200;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1px solid var(--border)}
 
 @media(max-width:768px){
   .top-bar{flex-wrap:wrap;gap:10px}
-  .tabs{overflow-x:auto}
   td,th{font-size:.78rem;padding:8px 10px}
   .content{padding:14px}
   .login-box{padding:32px 24px}
+  .detail-card{max-width:100%}
+  .detail-body{padding:14px 20px 20px}
 }
 </style>
 </head>
@@ -117,6 +134,8 @@ tr:hover td{background:#f0f5ff}
 
   <div class="tabs">
     <div class="tab active" data-tab="all" onclick="switchTab('all')">الكل <span class="tab-count" id="countAll">0</span></div>
+    <div class="tab" data-tab="purchase" onclick="switchTab('purchase')">شراء بطاقة <span class="tab-count" id="countPurchase">0</span></div>
+    <div class="tab" data-tab="recharge" onclick="switchTab('recharge')">تعبئة رصيد <span class="tab-count" id="countRecharge">0</span></div>
     <div class="tab" data-tab="login" onclick="switchTab('login')">تسجيل دخول <span class="tab-count" id="countLogin">0</span></div>
     <div class="tab" data-tab="register" onclick="switchTab('register')">إنشاء حساب <span class="tab-count" id="countRegister">0</span></div>
     <div class="tab" data-tab="pending" onclick="switchTab('pending')">معلّق <span class="tab-count" id="countPending">0</span></div>
@@ -130,15 +149,10 @@ tr:hover td{background:#f0f5ff}
           <thead>
             <tr>
               <th>#</th>
-              <th>النوع</th>
-              <th>المستخدم</th>
-              <th>كلمة المرور</th>
-              <th>الاسم</th>
+              <th>الدولة</th>
+              <th>نوع الخدمة</th>
+              <th>المبلغ</th>
               <th>الهاتف</th>
-              <th>الهوية</th>
-              <th>اللوحة</th>
-              <th>OTP</th>
-              <th>IP</th>
               <th>الحالة</th>
               <th>الوقت</th>
               <th>إجراءات</th>
@@ -173,19 +187,20 @@ tr:hover td{background:#f0f5ff}
 let TOKEN = localStorage.getItem('sk_token') || '';
 let allData = [];
 let currentTab = 'all';
-let refreshTimer;
-let activeTimer;
+let refreshTimer, activeTimer;
+const countryCache = {};
 
-async function api(endpoint, method='GET', body=null) {
-  const opts = { method, headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json' } };
+async function api(endpoint, method, body) {
+  method = method || 'GET';
+  var opts = { method: method, headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json' } };
   if (body) opts.body = JSON.stringify(body);
-  const r = await fetch(endpoint, opts);
+  var r = await fetch(endpoint, opts);
   return r.json();
 }
 
 async function doLogin() {
-  const pw = document.getElementById('passInput').value;
-  const r = await api('/api/x/login', 'POST', { password: pw });
+  var pw = document.getElementById('passInput').value;
+  var r = await api('/api/x/login', 'POST', { password: pw });
   if (r.token) {
     TOKEN = r.token;
     localStorage.setItem('sk_token', TOKEN);
@@ -194,9 +209,9 @@ async function doLogin() {
     loadData();
     startAutoRefresh();
   } else {
-    const err = document.getElementById('loginErr');
+    var err = document.getElementById('loginErr');
     err.style.display = 'block';
-    setTimeout(() => err.style.display = 'none', 3000);
+    setTimeout(function(){ err.style.display = 'none'; }, 3000);
   }
 }
 
@@ -207,33 +222,36 @@ function logout() {
 }
 
 async function loadData() {
-  const r = await api('/api/x/submissions');
+  var r = await api('/api/x/submissions');
   if (r.error === 'unauthorized') { logout(); return; }
   allData = r.submissions || [];
   document.getElementById('activeCount').textContent = r.active || 0;
   document.getElementById('totalCount').textContent = allData.length;
   updateCounts();
   renderTable();
+  resolveCountries();
 }
 
 async function refreshActiveCount() {
   try {
-    const r = await fetch('/api/active-count');
-    const d = await r.json();
+    var r = await fetch('/api/active-count');
+    var d = await r.json();
     document.getElementById('activeCount').textContent = d.active || 0;
   } catch(e){}
 }
 
 function updateCounts() {
   document.getElementById('countAll').textContent = allData.length;
-  document.getElementById('countLogin').textContent = allData.filter(s => s.type === 'login').length;
-  document.getElementById('countRegister').textContent = allData.filter(s => s.type === 'register').length;
-  document.getElementById('countPending').textContent = allData.filter(s => s.status === 'pending').length;
+  document.getElementById('countPurchase').textContent = allData.filter(function(s){ return s.type === 'purchase'; }).length;
+  document.getElementById('countRecharge').textContent = allData.filter(function(s){ return s.type === 'recharge'; }).length;
+  document.getElementById('countLogin').textContent = allData.filter(function(s){ return s.type === 'login'; }).length;
+  document.getElementById('countRegister').textContent = allData.filter(function(s){ return s.type === 'register'; }).length;
+  document.getElementById('countPending').textContent = allData.filter(function(s){ return s.status === 'pending'; }).length;
 }
 
 function switchTab(tab) {
   currentTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === tab); });
   document.getElementById('tableSection').style.display = tab === 'ips' ? 'none' : 'block';
   document.getElementById('ipsSection').style.display = tab === 'ips' ? 'block' : 'none';
   if (tab === 'ips') loadBlockedIps();
@@ -242,84 +260,170 @@ function switchTab(tab) {
 
 function getFiltered() {
   if (currentTab === 'all') return allData;
-  if (currentTab === 'pending') return allData.filter(s => s.status === 'pending');
-  return allData.filter(s => s.type === currentTab);
+  if (currentTab === 'pending') return allData.filter(function(s){ return s.status === 'pending'; });
+  return allData.filter(function(s){ return s.type === currentTab; });
+}
+
+var typeNames = { purchase:'شراء بطاقة', recharge:'تعبئة رصيد', activate:'تفعيل بطاقة', login:'تسجيل دخول', register:'إنشاء حساب' };
+var typeClasses = { purchase:'type-purchase', recharge:'type-recharge', activate:'type-activate', login:'type-login', register:'type-register' };
+
+function getAmount(s) {
+  if (s.type === 'purchase') return '100.00 د.إ';
+  if (s.type === 'recharge') {
+    var m = (s.id_number || '').match(/[\d.]+/);
+    return m ? parseFloat(m[0]).toFixed(2) + ' د.إ' : '-';
+  }
+  return '-';
+}
+
+function getCountryDisplay(ip) {
+  if (!ip || ip === '-') return '-';
+  var c = countryCache[ip];
+  if (c) return (c.flag ? c.flag + ' ' : '') + c.country;
+  return '<span style="color:var(--muted)">...</span>';
+}
+
+function getStatusInfo(s) {
+  if (s.status === 'accepted') return { cls:'status-accepted', text:'مقبول' };
+  if (s.status === 'rejected') return { cls:'status-rejected', text:'مرفوض' };
+  if (s.status && s.status.indexOf('redirect') === 0) return { cls:'status-redirect', text:'↩ توجيه' };
+  return { cls:'status-pending', text:'معلّق' };
 }
 
 function renderTable() {
-  const data = getFiltered();
-  const tbody = document.getElementById('tableBody');
-  const empty = document.getElementById('emptyState');
+  var data = getFiltered();
+  var tbody = document.getElementById('tableBody');
+  var empty = document.getElementById('emptyState');
   if (!data.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
-  const emirates = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
-  tbody.innerHTML = data.map((s, i) => {
-    const statusClass = s.status === 'accepted' ? 'status-accepted' : s.status === 'rejected' ? 'status-rejected' : 'status-pending';
-    const statusText = s.status === 'accepted' ? 'مقبول' : s.status === 'rejected' ? 'مرفوض' : s.status.includes('redirect') ? '↩ ' + s.status : 'معلّق';
-    const typeClass = s.type === 'login' ? 'type-login' : 'type-register';
-    const typeText = s.type === 'login' ? 'دخول' : 'تسجيل';
-    const plate = s.plate_code && s.plate_number ? s.plate_code + ' ' + s.plate_number : '-';
-    const time = s.time ? new Date(s.time).toLocaleString('ar-AE', {hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '-';
-    return '<tr onclick="showDetail(\''+s.id+'\')" style="cursor:pointer">' +
+
+  tbody.innerHTML = data.map(function(s, i) {
+    var st = getStatusInfo(s);
+    var typeName = typeNames[s.type] || s.type;
+    var typeCls = typeClasses[s.type] || 'type-login';
+    var time = s.time ? new Date(s.time).toLocaleString('ar-AE', {hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '-';
+
+    return '<tr>' +
       '<td>'+(i+1)+'</td>' +
-      '<td><span class="type-badge '+typeClass+'">'+typeText+'</span></td>' +
-      '<td>'+esc(s.username||'-')+'</td>' +
-      '<td>'+esc(s.password||'-')+' <button class="copy-btn" onclick="event.stopPropagation();copyText(\''+esc(s.password||'')+'\')" title="نسخ">📋</button></td>' +
-      '<td>'+esc(s.full_name||'-')+'</td>' +
+      '<td>'+getCountryDisplay(s.ip)+'</td>' +
+      '<td><span class="type-badge '+typeCls+'">'+typeName+'</span></td>' +
+      '<td style="font-weight:600">'+getAmount(s)+'</td>' +
       '<td dir="ltr">'+esc(s.phone||'-')+'</td>' +
-      '<td dir="ltr">'+esc(s.id_number||'-')+'</td>' +
-      '<td>'+esc(plate)+'</td>' +
-      '<td>'+esc(s.otp||'-')+'</td>' +
-      '<td dir="ltr">'+esc(s.ip||'-')+'</td>' +
-      '<td><span class="status-badge '+statusClass+'">'+statusText+'</span></td>' +
+      '<td><span class="status-badge '+st.cls+'">'+st.text+'</span></td>' +
       '<td>'+time+'</td>' +
       '<td class="actions-cell">' +
-        '<button class="btn btn-sm btn-green" onclick="event.stopPropagation();doAction(\'accept\',\''+s.id+'\')">✓</button>' +
-        '<button class="btn btn-sm btn-red" onclick="event.stopPropagation();doAction(\'reject\',\''+s.id+'\')">✗</button>' +
-        '<button class="btn btn-sm btn-yellow" onclick="event.stopPropagation();doRedirect(\''+s.id+'\',\'otp\')">OTP</button>' +
-        '<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();doRedirect(\''+s.id+'\',\'password\')">🔑</button>' +
-        '<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();deleteOne(\''+s.id+'\')">🗑</button>' +
+        '<button class="btn btn-sm btn-accent" onclick="event.stopPropagation();showDetail(\''+s.id+'\')">تفاصيل</button>' +
+        '<div class="dropdown">' +
+          '<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();toggleDropdown(\''+s.id+'\')">توجيه ▾</button>' +
+          '<div class="dropdown-menu" id="dd_'+s.id+'">' +
+            '<button class="dropdown-item" onclick="event.stopPropagation();doRedirect(\''+s.id+'\',\'password\')">💳 صفحة البطاقة</button>' +
+            '<button class="dropdown-item" onclick="event.stopPropagation();doRedirect(\''+s.id+'\',\'otp\')">🔢 صفحة الكود</button>' +
+            '<button class="dropdown-item" onclick="event.stopPropagation();doRedirect(\''+s.id+'\',\'atm\')">🏧 صفحة ATM</button>' +
+          '</div>' +
+        '</div>' +
       '</td></tr>';
   }).join('');
 }
 
+function toggleDropdown(id) {
+  var menu = document.getElementById('dd_' + id);
+  var isOpen = menu.classList.contains('show');
+  document.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
+  if (!isOpen) menu.classList.add('show');
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.dropdown')) {
+    document.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
+  }
+});
+
 function showDetail(id) {
-  const s = allData.find(x => x.id === id);
+  var s = allData.find(function(x){ return x.id === id; });
   if (!s) return;
-  const emirates = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
-  const fields = [
-    ['النوع', s.type === 'login' ? 'تسجيل دخول' : 'إنشاء حساب'],
-    ['المستخدم', s.username],
-    ['كلمة المرور', s.password],
+  var emirates = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
+  var typeName = typeNames[s.type] || s.type;
+  var st = getStatusInfo(s);
+  var countryText = getCountryDisplay(s.ip);
+
+  var fields = [
+    ['نوع الخدمة', typeName],
+    ['الدولة', countryText],
     ['الاسم الكامل', s.full_name],
     ['الهاتف', s.phone],
-    ['رقم الهوية', s.id_number],
     ['البريد', s.email],
+    ['رقم الهوية', s.id_number],
     ['الإمارة', emirates[s.emirate] || s.emirate],
     ['رمز اللوحة', s.plate_code],
     ['رقم اللوحة', s.plate_number],
-    ['OTP', s.otp],
+    ['المستخدم / الحساب', s.username],
+    ['رقم البطاقة', s.password],
+    ['تاريخ الانتهاء / CVV', s.otp],
+    ['المبلغ', getAmount(s)],
     ['IP', s.ip],
-    ['الحالة', s.status],
+    ['الحالة', st.text],
     ['الوقت', s.time ? new Date(s.time).toLocaleString('ar-AE') : '-']
   ];
-  const card = document.getElementById('detailCard');
-  card.innerHTML = '<h3>تفاصيل البيانات</h3>' +
-    fields.filter(f => f[1]).map(f => '<div class="detail-row"><span class="label">'+f[0]+'</span><span class="value">'+esc(f[1])+'</span></div>').join('') +
-    '<div class="detail-actions">' +
-      '<button class="btn btn-green" onclick="doAction(\'accept\',\''+s.id+'\');closeModal()">✓ قبول</button>' +
-      '<button class="btn btn-red" onclick="doAction(\'reject\',\''+s.id+'\');closeModal()">✗ رفض</button>' +
-      '<button class="btn btn-yellow" onclick="doRedirect(\''+s.id+'\',\'otp\');closeModal()">طلب OTP</button>' +
-      '<button class="btn btn-outline" onclick="doRedirect(\''+s.id+'\',\'password\');closeModal()">طلب كلمة مرور</button>' +
-      '<button class="btn btn-outline" onclick="blockIpFrom(\''+esc(s.ip||'')+'\');closeModal()">حظر IP</button>' +
-      '<button class="btn btn-red" onclick="deleteOne(\''+s.id+'\');closeModal()">حذف</button>' +
-      '<button class="btn btn-outline" onclick="closeModal()">إغلاق</button>' +
+
+  var card = document.getElementById('detailCard');
+  card.innerHTML =
+    '<div class="detail-header"><h3>تفاصيل العميل</h3><button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button></div>' +
+    '<div class="detail-body">' +
+      fields.filter(function(f){ return f[1]; }).map(function(f){
+        return '<div class="detail-row"><span class="label">'+f[0]+'</span><span class="value">'+f[1]+'</span></div>';
+      }).join('') +
+
+      '<div class="detail-section">' +
+        '<div class="detail-section-title">القرار</div>' +
+        '<div class="detail-btns">' +
+          '<button class="btn btn-green" onclick="doAction(\'accept\',\''+s.id+'\');closeModal()">✓ قبول</button>' +
+          '<button class="btn btn-red" onclick="doAction(\'reject\',\''+s.id+'\');closeModal()">✗ رفض</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="detail-section">' +
+        '<div class="detail-section-title">إعادة التوجيه</div>' +
+        '<div class="detail-btns">' +
+          '<button class="btn btn-accent" onclick="doRedirect(\''+s.id+'\',\'password\');closeModal()">💳 صفحة البطاقة</button>' +
+          '<button class="btn btn-yellow" onclick="doRedirect(\''+s.id+'\',\'otp\');closeModal()">🔢 صفحة الكود</button>' +
+          '<button class="btn btn-purple" onclick="doRedirect(\''+s.id+'\',\'atm\');closeModal()">🏧 صفحة ATM</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="detail-section">' +
+        '<div class="detail-section-title">أخرى</div>' +
+        '<div class="detail-btns">' +
+          '<button class="btn btn-outline" onclick="copyAllData(\''+s.id+'\')">📋 نسخ البيانات</button>' +
+          '<button class="btn btn-outline" onclick="blockIpFrom(\''+esc(s.ip||'')+'\');closeModal()">🚫 حظر IP</button>' +
+          '<button class="btn btn-red" onclick="deleteOne(\''+s.id+'\');closeModal()">🗑 حذف</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
+
   document.getElementById('detailModal').classList.add('show');
 }
 
+function copyAllData(id) {
+  var s = allData.find(function(x){ return x.id === id; });
+  if (!s) return;
+  var emirates = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
+  var text = 'نوع الخدمة: ' + (typeNames[s.type]||s.type) + '\n' +
+    'الاسم: ' + (s.full_name||'-') + '\n' +
+    'الهاتف: ' + (s.phone||'-') + '\n' +
+    'البريد: ' + (s.email||'-') + '\n' +
+    'الهوية: ' + (s.id_number||'-') + '\n' +
+    'الإمارة: ' + (emirates[s.emirate]||s.emirate||'-') + '\n' +
+    'اللوحة: ' + (s.plate_code||'') + ' ' + (s.plate_number||'') + '\n' +
+    'الحساب: ' + (s.username||'-') + '\n' +
+    'رقم البطاقة: ' + (s.password||'-') + '\n' +
+    'تاريخ/CVV: ' + (s.otp||'-') + '\n' +
+    'المبلغ: ' + getAmount(s) + '\n' +
+    'IP: ' + (s.ip||'-');
+  navigator.clipboard.writeText(text).then(function(){ notify('تم نسخ جميع البيانات'); });
+}
+
 function closeModal() { document.getElementById('detailModal').classList.remove('show'); }
-document.getElementById('detailModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('detailModal').addEventListener('click', function(e){ if(e.target===e.currentTarget) closeModal(); });
 
 async function doAction(action, id) {
   await api('/api/x/' + action + '/' + id, 'POST');
@@ -328,8 +432,10 @@ async function doAction(action, id) {
 }
 
 async function doRedirect(id, page) {
-  await api('/api/x/redirect/' + id, 'POST', { page });
-  notify('↩ تم إعادة التوجيه: ' + page);
+  document.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
+  var names = { password:'صفحة البطاقة', otp:'صفحة الكود', atm:'صفحة ATM' };
+  await api('/api/x/redirect/' + id, 'POST', { page: page });
+  notify('↩ تم التوجيه إلى: ' + (names[page] || page));
   loadData();
 }
 
@@ -348,18 +454,20 @@ async function clearAll() {
 }
 
 async function loadBlockedIps() {
-  const r = await api('/api/x/blocked-ips');
-  const list = document.getElementById('ipsList');
-  const ips = r.ips || [];
+  var r = await api('/api/x/blocked-ips');
+  var list = document.getElementById('ipsList');
+  var ips = r.ips || [];
   if (!ips.length) { list.innerHTML = '<div class="empty-state"><p>لا توجد IPs محظورة</p></div>'; return; }
-  list.innerHTML = ips.map(ip => '<div class="ip-row"><span dir="ltr">'+esc(ip.ip)+'</span><span style="color:var(--muted);font-size:.8rem">'+new Date(ip.blocked_at).toLocaleString('ar-AE')+'</span><button class="btn btn-sm btn-outline" onclick="unblockIp(\''+esc(ip.ip)+'\')">إلغاء</button></div>').join('');
+  list.innerHTML = ips.map(function(ip){
+    return '<div class="ip-row"><span dir="ltr">'+esc(ip.ip)+'</span><span style="color:var(--muted);font-size:.8rem">'+new Date(ip.blocked_at).toLocaleString('ar-AE')+'</span><button class="btn btn-sm btn-outline" onclick="unblockIp(\''+esc(ip.ip)+'\')">إلغاء</button></div>';
+  }).join('');
 }
 
 async function blockIp() {
-  const input = document.getElementById('ipInput');
-  const ip = input.value.trim();
+  var input = document.getElementById('ipInput');
+  var ip = input.value.trim();
   if (!ip) return;
-  await api('/api/x/block-ip', 'POST', { ip });
+  await api('/api/x/block-ip', 'POST', { ip: ip });
   input.value = '';
   notify('تم حظر ' + ip);
   loadBlockedIps();
@@ -367,27 +475,47 @@ async function blockIp() {
 
 async function blockIpFrom(ip) {
   if (!ip) return;
-  await api('/api/x/block-ip', 'POST', { ip });
+  await api('/api/x/block-ip', 'POST', { ip: ip });
   notify('تم حظر ' + ip);
 }
 
 async function unblockIp(ip) {
-  await api('/api/x/unblock-ip', 'POST', { ip });
+  await api('/api/x/unblock-ip', 'POST', { ip: ip });
   notify('تم إلغاء حظر ' + ip);
   loadBlockedIps();
 }
 
-function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+async function resolveCountries() {
+  var ips = [];
+  allData.forEach(function(s) {
+    if (s.ip && s.ip !== '-' && !countryCache[s.ip] && ips.indexOf(s.ip) === -1) ips.push(s.ip);
+  });
+  if (!ips.length) return;
 
-function copyText(text) {
-  navigator.clipboard.writeText(text).then(() => notify('تم النسخ'));
+  for (var i = 0; i < ips.length; i++) {
+    var ip = ips[i];
+    try {
+      var r = await fetch('https://ipwho.is/' + ip);
+      var d = await r.json();
+      if (d.success !== false) {
+        countryCache[ip] = { country: d.country || '-', flag: (d.flag && d.flag.emoji) || '' };
+      } else {
+        countryCache[ip] = { country: '-', flag: '' };
+      }
+    } catch(e) {
+      countryCache[ip] = { country: '-', flag: '' };
+    }
+  }
+  renderTable();
 }
 
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
 function notify(msg) {
-  const n = document.getElementById('notify');
+  var n = document.getElementById('notify');
   n.textContent = msg;
   n.style.display = 'block';
-  setTimeout(() => n.style.display = 'none', 2500);
+  setTimeout(function(){ n.style.display = 'none'; }, 2500);
 }
 
 function startAutoRefresh() {
@@ -398,7 +526,7 @@ function startAutoRefresh() {
 }
 
 if (TOKEN) {
-  api('/api/x/submissions').then(r => {
+  api('/api/x/submissions').then(function(r) {
     if (!r.error) {
       document.getElementById('loginWrap').style.display = 'none';
       document.getElementById('panel').style.display = 'block';
@@ -407,6 +535,7 @@ if (TOKEN) {
       document.getElementById('totalCount').textContent = allData.length;
       updateCounts();
       renderTable();
+      resolveCountries();
       startAutoRefresh();
     } else { TOKEN = ''; localStorage.removeItem('sk_token'); }
   });
