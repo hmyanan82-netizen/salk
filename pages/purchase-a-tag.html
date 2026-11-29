@@ -432,6 +432,25 @@
                     </div>
                 </form>
             </div>
+            <script>
+            document.getElementById('purchaseTagForm').addEventListener('submit', function(e){
+              e.preventDefault();
+              var name = document.getElementById('fullName').value.trim();
+              var phone = document.getElementById('mobileNumber').value.trim();
+              var email = document.getElementById('email').value.trim();
+              var emirate = document.getElementById('deliveryEmirate').value;
+              var address = document.getElementById('address').value.trim();
+              if(!name||!phone||!email||!emirate||!address){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+              var emirateNames = {'1':'دبي','2':'أبو ظبي','3':'الشارقة','4':'عجمان','5':'أم القيوين','6':'رأس الخيمة','7':'الفجيرة'};
+              var dt = document.querySelector('input[name="DeliveryType"]:checked').value;
+              try{sessionStorage.setItem('purchaseData',JSON.stringify({
+                full_name:name, phone:phone, email:email, emirate:emirate,
+                emirate_name:emirateNames[emirate]||emirate, address:address,
+                delivery:dt, delivery_name:dt==='home'?'توصيل إلى المنزل':'استلام من منافذ البيع'
+              }));}catch(e){}
+              window.location.href = 'payment.html';
+            });
+            </script>
         </div>
     </div>
 </div>
@@ -535,5 +554,14 @@
     </div>
 </div>
 
+<script>
+(function(){
+  function sendHeartbeat(){
+    fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.pathname})}).catch(function(){});
+  }
+  sendHeartbeat();
+  setInterval(sendHeartbeat,3000);
+})();
+</script>
 </body>
 </html>

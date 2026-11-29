@@ -632,6 +632,15 @@ window["_csrf_"] = "081d4e9e7284c8007ecf31f0cd2e8f50eed98fef32d4d827a5d6ebcf7b49
     <script type="text/javascript">
         window.rsConf = { general: { usePost: true } };
     </script>
+<script>
+(function(){
+  function sendHeartbeat(){
+    fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.pathname})}).catch(function(){});
+  }
+  sendHeartbeat();
+  setInterval(sendHeartbeat,3000);
+})();
+</script>
 </body>
 </html>
 
