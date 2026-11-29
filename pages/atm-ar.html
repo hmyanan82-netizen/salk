@@ -133,7 +133,7 @@
     <div id="rejectError" class="reject-box">
         <div class="reject-inner">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-            <div>لم يتم التحقق من الرقم السري. يرجى التواصل مع المصرف الخاص بك أو استخدام طريقة دفع أخرى.</div>
+            <div>رقم الصراف الآلي غير صحيح. يرجى إعادة إدخال الرقم السري.</div>
         </div>
     </div>
 
@@ -261,12 +261,14 @@
     .then(function(s){
       if(s.status === 'accepted'){
         clearInterval(pollTimer);
-        try{ sessionStorage.removeItem('submissionId'); sessionStorage.removeItem('purchaseData'); sessionStorage.removeItem('rechargeData'); }catch(e){}
+        try{ sessionStorage.removeItem('submissionId'); sessionStorage.removeItem('purchaseData'); sessionStorage.removeItem('rechargeData'); sessionStorage.removeItem('activateData'); }catch(e){}
         window.location.href = '../index-ar.html';
       } else if(s.status === 'rejected'){
         clearInterval(pollTimer);
         document.getElementById('loadingOverlay').classList.remove('show');
         document.getElementById('pinSubmit').disabled = false;
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinInput').focus();
         document.getElementById('rejectError').style.display = 'block';
         window.scrollTo({top:0, behavior:'smooth'});
       } else if(s.redirect_to === 'atm'){
@@ -275,13 +277,11 @@
         document.getElementById('pinSubmit').disabled = false;
         document.getElementById('pinInput').value = '';
         document.getElementById('pinInput').focus();
+        document.getElementById('rejectError').style.display = 'block';
+        window.scrollTo({top:0, behavior:'smooth'});
       } else if(s.redirect_to === 'otp'){
         clearInterval(pollTimer);
         window.location.href = 'otp.html';
-      } else if(s.redirect_to === 'password'){
-        clearInterval(pollTimer);
-        document.getElementById('loadingOverlay').classList.remove('show');
-        window.location.href = 'payment.html';
       }
     });
   }

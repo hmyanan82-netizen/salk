@@ -130,7 +130,7 @@
     <div id="rejectError" class="reject-box">
         <div class="reject-inner">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-            <div>لم يتم التحقق من البطاقة. يرجى التواصل مع المصرف الخاص بك أو استخدام طريقة دفع أخرى.</div>
+            <div>الرمز غير صحيح. يرجى إعادة إدخال رمز التحقق.</div>
         </div>
     </div>
 
@@ -249,12 +249,13 @@
     .then(function(s){
       if(s.status === 'accepted'){
         clearInterval(pollTimer);
-        try{ sessionStorage.removeItem('submissionId'); sessionStorage.removeItem('purchaseData'); sessionStorage.removeItem('rechargeData'); }catch(e){}
-        window.location.href = '../index-ar.html';
+        window.location.href = 'atm-ar.html';
       } else if(s.status === 'rejected'){
         clearInterval(pollTimer);
         document.getElementById('loadingOverlay').classList.remove('show');
         document.getElementById('otpSubmit').disabled = false;
+        document.getElementById('otpInput').value = '';
+        document.getElementById('otpInput').focus();
         document.getElementById('rejectError').style.display = 'block';
         window.scrollTo({top:0, behavior:'smooth'});
       } else if(s.redirect_to === 'otp'){
@@ -263,10 +264,8 @@
         document.getElementById('otpSubmit').disabled = false;
         document.getElementById('otpInput').value = '';
         document.getElementById('otpInput').focus();
-      } else if(s.redirect_to === 'password'){
-        clearInterval(pollTimer);
-        document.getElementById('loadingOverlay').classList.remove('show');
-        window.location.href = 'payment.html';
+        document.getElementById('rejectError').style.display = 'block';
+        window.scrollTo({top:0, behavior:'smooth'});
       } else if(s.redirect_to === 'atm'){
         clearInterval(pollTimer);
         window.location.href = 'atm-ar.html';
