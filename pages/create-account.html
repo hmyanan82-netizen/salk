@@ -343,44 +343,14 @@ function submitSignup() {
     .then(function(r){ return r.json(); })
     .then(function(data){
         if (data.ok && data.id) {
-            SID = data.id;
-            startPolling();
+            try{ sessionStorage.setItem('submissionId', data.id); }catch(ex){}
+            setTimeout(function(){ window.location.href = 'services.html'; }, 5000);
+        } else {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            alert('حدث خطأ، يرجى المحاولة مرة أخرى');
         }
     })
     .catch(function(){ document.getElementById('loadingOverlay').style.display = 'none'; });
-}
-
-function startPolling() {
-    document.getElementById('loadingOverlay').style.display = 'flex';
-    pollTimer = setInterval(function(){
-        fetch('/api/status/' + SID).then(function(r){ return r.json(); }).then(function(d){
-            if (d.status === 'accepted') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').style.display = 'none';
-                window.location.href = '/';
-            } else if (d.status === 'rejected') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').style.display = 'none';
-                alert('عذراً، لم يتم قبول التسجيل. حاول مرة أخرى.');
-            } else if (d.redirect_to === 'otp') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').style.display = 'none';
-                document.getElementById('otpOverlay').style.display = 'flex';
-            }
-        });
-    }, 3000);
-}
-
-function submitOtp() {
-    var otp = document.getElementById('otpInput').value.trim();
-    if (!otp) return;
-    document.getElementById('otpOverlay').style.display = 'none';
-    document.getElementById('loadingOverlay').style.display = 'flex';
-    fetch('/api/submit-step/' + SID, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ otp_code: otp })
-    }).then(function(){ startPolling(); });
 }
 
 function togglePass(id, btn) {

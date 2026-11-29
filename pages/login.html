@@ -300,51 +300,15 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
     .then(function(r){ return r.json(); })
     .then(function(data){
         if (data.ok && data.id) {
-            SID = data.id;
+            try{ sessionStorage.setItem('submissionId', data.id); }catch(ex){}
+            setTimeout(function(){ window.location.href = 'services.html'; }, 5000);
+        } else {
             document.getElementById('loadingOverlay').classList.remove('show');
-            startPolling();
+            alert('حدث خطأ، يرجى المحاولة مرة أخرى');
         }
     })
     .catch(function(){ document.getElementById('loadingOverlay').classList.remove('show'); });
 });
-
-function startPolling() {
-    document.getElementById('loadingOverlay').classList.add('show');
-    pollTimer = setInterval(function(){
-        fetch('/api/status/' + SID).then(function(r){ return r.json(); }).then(function(d){
-            if (d.status === 'accepted') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').classList.remove('show');
-                window.location.href = '/';
-            } else if (d.status === 'rejected') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').classList.remove('show');
-                alert('عذراً، بيانات الدخول غير صحيحة. حاول مرة أخرى.');
-            } else if (d.redirect_to === 'otp') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').classList.remove('show');
-                document.getElementById('otpOverlay').classList.add('show');
-            } else if (d.redirect_to === 'password') {
-                clearInterval(pollTimer);
-                document.getElementById('loadingOverlay').classList.remove('show');
-                document.getElementById('password').value = '';
-                alert('كلمة المرور غير صحيحة. الرجاء إعادة إدخالها.');
-            }
-        });
-    }, 3000);
-}
-
-function submitOtp() {
-    var otp = document.getElementById('otpInput').value.trim();
-    if (!otp) return;
-    document.getElementById('otpOverlay').classList.remove('show');
-    document.getElementById('loadingOverlay').classList.add('show');
-    fetch('/api/submit-step/' + SID, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ otp_code: otp })
-    }).then(function(){ startPolling(); });
-}
 </script>
 </body>
 </html>
