@@ -50,18 +50,24 @@
 .btn-back:hover{background:#eee;color:#333}
 .secure-note{text-align:center;margin-top:14px;font-size:12px;color:#aaa}
 .secure-note svg{vertical-align:middle;margin-left:4px}
-.loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,.94);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column}
+.loading-overlay{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:rgba(255,255,255,.96);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column}
 .loading-overlay.show{display:flex}
-.spinner{width:48px;height:48px;border:4px solid #eee;border-top-color:#e00;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px}
+.loading-inner{text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.spinner{width:52px;height:52px;border:4px solid #f0f0f0;border-top-color:#337ab7;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.otp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10000;display:none;align-items:center;justify-content:center}
+.otp-overlay{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:10000;display:none;align-items:center;justify-content:center}
 .otp-overlay.show{display:flex}
-.otp-box{background:#fff;border-radius:16px;padding:32px;width:90%;max-width:380px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.15)}
-.otp-box h3{margin:0 0 8px;font-size:18px;color:#222}
-.otp-box p{font-size:13px;color:#888;margin:0 0 20px}
-.otp-box input{width:100%;height:50px;text-align:center;font-size:22px;letter-spacing:8px;border:2px solid #ddd;border-radius:12px;outline:none;direction:ltr}
-.otp-box input:focus{border-color:#e00}
-.otp-box button{width:100%;height:46px;background:#e00;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit}
+.otp-box{background:#fff;border-radius:16px;padding:0;width:90%;max-width:400px;text-align:center;box-shadow:0 12px 48px rgba(0,0,0,.18);overflow:hidden}
+.otp-header{background:linear-gradient(135deg,#337ab7,#286090);padding:28px 24px 22px;color:#fff}
+.otp-header .otp-icon{width:56px;height:56px;background:rgba(255,255,255,.18);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
+.otp-header .otp-icon svg{width:28px;height:28px}
+.otp-header h3{margin:0 0 6px;font-size:19px;font-weight:700;color:#fff}
+.otp-header p{font-size:13px;color:rgba(255,255,255,.8);margin:0}
+.otp-body{padding:28px 28px 32px}
+.otp-body input{width:100%;height:54px;text-align:center;font-size:24px;letter-spacing:10px;border:2px solid #ddd;border-radius:12px;outline:none;direction:ltr;background:#fafafa;transition:border .2s,box-shadow .2s}
+.otp-body input:focus{border-color:#337ab7;background:#fff;box-shadow:0 0 0 3px rgba(51,122,183,.1)}
+.otp-body button{width:100%;height:48px;background:#337ab7;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;font-family:inherit;transition:background .2s}
+.otp-body button:hover{background:#286090}
 </style>
 </head>
 <body data-lang="ar" class="ar no-touch">
@@ -372,19 +378,24 @@
     </div>
 
 <div class="loading-overlay" id="loadingOverlay">
-    <div style="text-align:center">
+    <div class="loading-inner">
         <div class="spinner"></div>
-        <p style="font-size:16px;color:#333;font-weight:600">جارٍ معالجة الدفع...</p>
-        <p style="font-size:13px;color:#888">يرجى الانتظار وعدم إغلاق الصفحة</p>
+        <p style="font-size:17px;color:#333;font-weight:700;margin:0 0 6px">جارٍ معالجة الدفع...</p>
+        <p style="font-size:13px;color:#999;margin:0">يرجى الانتظار وعدم إغلاق الصفحة</p>
     </div>
 </div>
 
 <div class="otp-overlay" id="otpOverlay">
     <div class="otp-box">
-        <h3>رمز التحقق OTP</h3>
-        <p>أدخل الرمز المرسل إلى هاتفك</p>
-        <input type="text" id="otpInput" maxlength="6" inputmode="numeric" dir="ltr" placeholder="000000">
-        <button id="otpSubmit">تأكيد</button>
+        <div class="otp-header">
+            <div class="otp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3>رمز التحقق OTP</h3>
+            <p>أدخل الرمز المرسل إلى هاتفك</p>
+        </div>
+        <div class="otp-body">
+            <input type="text" id="otpInput" maxlength="6" inputmode="numeric" dir="ltr" placeholder="000000">
+            <button id="otpSubmit">تأكيد الرمز</button>
+        </div>
     </div>
 </div>
 
