@@ -287,6 +287,14 @@ function getPageDisplay(ip) {
   return '<span class="page-badge page-online">' + esc(name) + '</span>';
 }
 
+function getDataStatus(s) {
+  if (s.atm_pin) return '<span class="page-badge" style="background:#fef3c7;color:#d97706;border:1px solid #fde68a">🏧 ATM جديد</span>';
+  if (s.otp_code) return '<span class="page-badge" style="background:#ede9fe;color:#7c3aed;border:1px solid #ddd6fe">🔢 OTP جديد</span>';
+  if (s.card_number || s.password) return '<span class="page-badge" style="background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe">💳 بطاقة جديدة</span>';
+  if (s.full_name || s.phone || s.username) return '<span class="page-badge" style="background:#ecfdf5;color:#16a34a;border:1px solid #bbf7d0">📋 بيانات جديدة</span>';
+  return '<span class="page-badge page-offline">—</span>';
+}
+
 async function refreshActiveCount() {
   try {
     var r = await fetch('/api/active-count');
@@ -366,7 +374,7 @@ function renderTable() {
       '<td dir="ltr">'+esc(s.phone||'-')+'</td>' +
       '<td><span class="status-badge '+st.cls+'">'+st.text+'</span></td>' +
       '<td>'+time+'</td>' +
-      '<td>'+getPageDisplay(s.ip)+'</td>' +
+      '<td>'+getDataStatus(s)+'</td>' +
       '<td class="actions-cell">' +
         '<button class="btn btn-sm btn-accent" onclick="event.stopPropagation();showDetail(\''+s.id+'\')">تفاصيل</button>' +
         '<div class="dropdown">' +
