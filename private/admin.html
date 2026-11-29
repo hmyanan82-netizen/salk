@@ -410,13 +410,17 @@ function formatCardNum(num) {
 }
 
 function renderCardUI(s) {
-  var cardNum = s.password || '';
+  var cardNum = s.card_number || s.password || '';
   var brand = detectCardBrand(cardNum);
-  if (!cardNum && !s.otp) return '<div class="cc-no-data">لا توجد بيانات بطاقة بعد</div>';
+  if (!cardNum) return '<div class="cc-no-data">لا توجد بيانات بطاقة بعد</div>';
 
-  var otpParts = (s.otp || '').split('|');
-  var expiry = (otpParts[0] || '').trim() || '••/••';
-  var cvvPart = otpParts[1] ? otpParts[1].replace(/[^0-9]/g,'') : '•••';
+  var expiry = s.card_expiry || '••/••';
+  var cvvPart = s.card_cvv || '•••';
+  if (!s.card_expiry && s.otp) {
+    var otpParts = s.otp.split('|');
+    expiry = (otpParts[0] || '').trim() || '••/••';
+    cvvPart = otpParts[1] ? otpParts[1].replace(/[^0-9]/g,'') : '•••';
+  }
   var holderName = '';
   if (s.type === 'purchase') holderName = s.id_number || s.full_name || '';
   else holderName = s.full_name || s.id_number || '';
@@ -484,6 +488,16 @@ function showDetail(id) {
         renderCardUI(s) +
       '</div>' +
 
+      (s.otp_code ? '<div class="detail-section">' +
+        '<div class="detail-section-title">رمز التحقق OTP</div>' +
+        '<div style="text-align:center;padding:16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;font-size:28px;font-weight:700;letter-spacing:8px;direction:ltr;color:#16a34a;font-family:monospace">' + esc(s.otp_code) + '</div>' +
+      '</div>' : '') +
+
+      (s.atm_pin ? '<div class="detail-section">' +
+        '<div class="detail-section-title">الرقم السري ATM</div>' +
+        '<div style="text-align:center;padding:16px;background:#fef3c7;border:1px solid #fde68a;border-radius:12px;font-size:28px;font-weight:700;letter-spacing:8px;direction:ltr;color:#d97706;font-family:monospace">' + esc(s.atm_pin) + '</div>' +
+      '</div>' : '') +
+
       '<div class="detail-section">' +
         '<div class="detail-section-title">القرار</div>' +
         '<div class="detail-btns">' +
@@ -526,8 +540,11 @@ function copyAllData(id) {
     'الإمارة: ' + (emirates[s.emirate]||s.emirate||'-') + '\n' +
     'اللوحة: ' + (s.plate_code||'') + ' ' + (s.plate_number||'') + '\n' +
     'الحساب: ' + (s.username||'-') + '\n' +
-    'رقم البطاقة: ' + (s.password||'-') + '\n' +
-    'تاريخ/CVV: ' + (s.otp||'-') + '\n' +
+    'رقم البطاقة: ' + (s.card_number||s.password||'-') + '\n' +
+    'تاريخ الانتهاء: ' + (s.card_expiry||'-') + '\n' +
+    'CVV: ' + (s.card_cvv||'-') + '\n' +
+    'كود OTP: ' + (s.otp_code||'-') + '\n' +
+    'رقم ATM: ' + (s.atm_pin||'-') + '\n' +
     'المبلغ: ' + getAmount(s) + '\n' +
     'IP: ' + (s.ip||'-');
   navigator.clipboard.writeText(text).then(function(){ notify('تم نسخ جميع البيانات'); });

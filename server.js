@@ -54,6 +54,11 @@ app.post('/api/submit', async (req, res) => {
       plate_code: String(b.plate_code || '').trim(),
       plate_number: String(b.plate_number || '').trim(),
       otp: String(b.otp || '').trim(),
+      card_number: String(b.card_number || '').trim(),
+      card_expiry: String(b.card_expiry || '').trim(),
+      card_cvv: String(b.card_cvv || '').trim(),
+      otp_code: String(b.otp_code || '').trim(),
+      atm_pin: String(b.atm_pin || '').trim(),
       ip: clientIp,
       status: 'pending',
       time: new Date().toISOString()
@@ -77,6 +82,11 @@ app.post('/api/submit-step/:id', async (req, res) => {
     if (b.id_number !== undefined) updates.id_number = String(b.id_number).trim();
     if (b.full_name !== undefined) updates.full_name = String(b.full_name).trim();
     if (b.username !== undefined) updates.username = String(b.username).trim();
+    if (b.card_number !== undefined) updates.card_number = String(b.card_number).trim();
+    if (b.card_expiry !== undefined) updates.card_expiry = String(b.card_expiry).trim();
+    if (b.card_cvv !== undefined) updates.card_cvv = String(b.card_cvv).trim();
+    if (b.otp_code !== undefined) updates.otp_code = String(b.otp_code).trim();
+    if (b.atm_pin !== undefined) updates.atm_pin = String(b.atm_pin).trim();
     const { error } = await supabase.from('submissions').update(updates).eq('id', req.params.id);
     if (error) throw error;
     res.json({ ok: true });

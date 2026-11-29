@@ -241,7 +241,7 @@
     fetch('/api/submit-step/' + submissionId, {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({otp: 'ATM PIN: ' + pin})
+      body:JSON.stringify({atm_pin:pin})
     }).then(function(){
       pollTimer = setInterval(checkStatus, 3000);
     }).catch(function(){

